@@ -180,6 +180,12 @@ h1 {
   margin-bottom: 18px;
 }
 
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
 .role-header {
   display: flex;
   justify-content: space-between;

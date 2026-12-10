@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anas Heewa Mahmoud — anesballak.cv</title>
-  <meta name="description" content="Anas Heewa Mahmoud — Founder of Gala Tourism, Motion Designer, Video Editor & AI Specialist based in Erbil, Iraq." />
+  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Performance Marketing, Paid Ads, Motion Graphics & AI Specialist." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +14,8 @@
   <header class="topbar no-print">
     <a class="wordmark" href="#top">anesballak.cv</a>
     <div class="actions">
-      <button id="themeToggle" class="btn-link" type="button">Dark</button>
+      <button id="copyEmailBtn" class="btn-link" type="button">Copy Email</button>
+      <button id="themeToggle" class="btn-link" type="button">Light</button>
       <button id="printBtn" class="btn-solid" type="button">Print / Save PDF</button>
     </div>
   </header>
@@ -24,11 +25,11 @@
       <div class="masthead-left">
         <p class="kicker">Curriculum Vitae · Erbil, Iraq</p>
         <h1>Anas Heewa<br />Mahmoud</h1>
-        <p class="role">Founder, Gala Tourism · Motion Designer &amp; AI Specialist</p>
+        <p class="role">Entrepreneur · Founder, Gala Tourism · Ads, Motion &amp; AI</p>
       </div>
       <div class="masthead-right">
         <p class="bio">
-          Creative operator and founder with experience in tourism since 2023 and cross-border logistics between China and the Kurdistan Region. Currently running end-to-end marketing, tourist operations, and client support at Gala Tourism, combining Adobe Premiere Pro, After Effects, Photoshop, and applied AI workflows.
+          Entrepreneur and creative operator with hands-on experience in tourism since 2023 and cross-border logistics between China and the Kurdistan Region. I run page marketing, paid ad campaigns, motion graphics, and applied AI workflows—building brands and operating Gala Tourism end to end.
         </p>
         <dl class="contact-list">
           <div>
@@ -52,9 +53,18 @@
     <section class="cv-grid">
       <div class="cv-main">
         <div class="block">
-          <h2 class="section-label">Experience</h2>
+          <div class="section-head">
+            <h2 class="section-label">Experience</h2>
+            <div class="filter-bar no-print" role="tablist" aria-label="Filter experience">
+              <button class="filter-btn active" data-filter="all" type="button">All</button>
+              <button class="filter-btn" data-filter="tourism" type="button">Tourism</button>
+              <button class="filter-btn" data-filter="marketing" type="button">Marketing &amp; Motion</button>
+              <button class="filter-btn" data-filter="logistics" type="button">Logistics</button>
+            </div>
+          </div>
+
           <div class="role-list">
-            <article class="role-item">
+            <article class="role-item interactive-card" data-tags="tourism marketing">
               <div class="role-header">
                 <div>
                   <h3>Founder &amp; Operations / Marketing Lead</h3>
@@ -63,27 +73,26 @@
                 <span class="period">2026 — Present</span>
               </div>
               <ul class="notes">
-                <li>Founded and operate Gala Tourism independently, overseeing brand marketing, tour coordination, and client communications.</li>
-                <li>Produce promotional video reels, motion graphics, and visual campaigns using Premiere Pro, After Effects, and Photoshop.</li>
-                <li>Manage end-to-end tourist bookings, itinerary planning, and direct customer support.</li>
+                <li>Founded and operate Gala Tourism independently—managing brand marketing, paid ad campaigns, tour operations, and customer support.</li>
+                <li>Produce motion graphics, promotional reels, and ad creatives for social pages using Premiere Pro, After Effects, and Photoshop.</li>
               </ul>
             </article>
 
-            <article class="role-item">
+            <article class="role-item interactive-card" data-tags="tourism marketing">
               <div class="role-header">
                 <div>
-                  <h3>Tourism &amp; Travel Operations</h3>
+                  <h3>Tourism, Page Marketing &amp; Paid Ads</h3>
                   <p class="company">Tourism Industry — Kurdistan Region, Iraq</p>
                 </div>
                 <span class="period">2023 — Present</span>
               </div>
               <ul class="notes">
-                <li>Three+ years working across travel coordination, guest management, itinerary logistics, and customer support.</li>
-                <li>Built digital marketing campaigns and promotional video content to grow bookings and client engagement.</li>
+                <li>3+ years in tourism operations, client acquisition, social page growth, and paid advertising campaigns.</li>
+                <li>Delivered end-to-end motion graphics, video edits, and direct customer support to convert inquiries into bookings.</li>
               </ul>
             </article>
 
-            <article class="role-item">
+            <article class="role-item interactive-card" data-tags="logistics">
               <div class="role-header">
                 <div>
                   <h3>Cross-Border Logistics &amp; Import Coordinator</h3>
@@ -93,35 +102,46 @@
               </div>
               <ul class="notes">
                 <li>Coordinated sourcing, supplier communication, and freight logistics for importing commercial goods from China to the Kurdistan Region.</li>
-                <li>Handled shipment tracking, delivery scheduling, and end-to-end fulfillment.</li>
+                <li>Managed shipment tracking, delivery timelines, and end-to-end fulfillment.</li>
               </ul>
             </article>
           </div>
         </div>
 
         <div class="block">
-          <h2 class="section-label">Selected Work &amp; Capabilities</h2>
+          <h2 class="section-label">Interactive Capabilities — Click to Expand</h2>
           <div class="work-list">
-            <article class="work-item">
+            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
               <div class="work-head">
-                <h3>Gala Tourism Brand &amp; Campaigns</h3>
-                <span class="work-meta">Marketing · Video · Operations</span>
+                <h3>Page Marketing &amp; Paid Ads</h3>
+                <span class="work-meta">Growth · Campaigns · Analytics</span>
               </div>
-              <p>Full-cycle visual identity, social video editing, and customer acquisition for travel and tourism experiences.</p>
+              <p>Full-funnel social page management, ad creative testing, audience targeting, and lead-to-customer conversion.</p>
+              <div class="work-details">
+                <span>Deliverables:</span> Ad reels, conversion copy, page growth strategy, direct DM/support handling.
+              </div>
             </article>
-            <article class="work-item">
+
+            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
               <div class="work-head">
-                <h3>Motion Graphics &amp; Post-Production</h3>
+                <h3>Motion Graphics &amp; Video Editing</h3>
                 <span class="work-meta">After Effects · Premiere Pro · Photoshop</span>
               </div>
-              <p>Commercial edits, kinetic typography, color grading, and promotional graphics tailored for mobile and web.</p>
-            </article>
-            <article class="work-item">
-              <div class="work-head">
-                <h3>Applied AI Workflows</h3>
-                <span class="work-meta">AI Automation · Content Systems</span>
+              <p>High-retention commercial edits, kinetic typography, and branded motion graphics built for social pages.</p>
+              <div class="work-details">
+                <span>Tools:</span> Adobe After Effects, Adobe Premiere Pro, Adobe Photoshop.
               </div>
-              <p>Practical integration of AI tools into creative production, marketing copy, and customer support workflows.</p>
+            </article>
+
+            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
+              <div class="work-head">
+                <h3>Applied AI &amp; Automation</h3>
+                <span class="work-meta">AI Workflows · Operations</span>
+              </div>
+              <p>Integrating modern AI tools into creative production, ad ideation, and fast customer support systems.</p>
+              <div class="work-details">
+                <span>Focus:</span> Prompt engineering, AI-assisted media pipelines, workflow automation.
+              </div>
             </article>
           </div>
         </div>
@@ -131,13 +151,12 @@
         <div class="block">
           <h2 class="section-label">Core Skills</h2>
           <ul class="plain-list">
-            <li>Adobe Premiere Pro</li>
-            <li>Adobe After Effects</li>
+            <li>Page Marketing &amp; Paid Ads</li>
+            <li>Adobe After Effects (Motion Graphics)</li>
+            <li>Adobe Premiere Pro (Video Editing)</li>
             <li>Adobe Photoshop</li>
-            <li>Video Editing &amp; Post-Production</li>
-            <li>Motion Graphics</li>
             <li>Applied AI &amp; Automation</li>
-            <li>Digital Marketing</li>
+            <li>Entrepreneurship &amp; Brand Building</li>
             <li>Tourism &amp; Client Operations</li>
             <li>Cross-Border Logistics (China–Kurdistan)</li>
             <li>Customer Support</li>
@@ -170,6 +189,7 @@
     </footer>
   </main>
 
+  <div id="toast" class="toast no-print" role="status" aria-live="polite">Email copied to clipboard</div>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,200 +1,177 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anas Heewa Mahmoud — anasballak.cv</title>
-  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Performance Marketing, Paid Ads, Motion Graphics & AI Specialist." />
+  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Motion Designer, Paid Ads & AI Specialist in Erbil, Iraq." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
   <header class="topbar no-print">
-    <a class="wordmark" href="#top">anasballak.cv</a>
-    <div class="actions">
-      <button id="copyEmailBtn" class="btn-link" type="button">Copy Email</button>
-      <button id="themeToggle" class="btn-link" type="button">Light</button>
-      <button id="printBtn" class="btn-solid" type="button">Print / Save PDF</button>
+    <a class="brand" href="#top">
+      <span class="status-dot"></span>
+      <span>anasballak<span class="accent">.cv</span></span>
+    </a>
+    <div class="top-meta">
+      <span class="live-clock" id="erbilClock">Erbil · --:--</span>
+      <button id="printBtn" class="btn-outline" type="button">Save PDF</button>
     </div>
   </header>
 
-  <main id="top" class="page">
-    <section class="masthead">
-      <div class="masthead-left">
-        <div class="identity-row">
-          <img class="avatar" src="assets/avatar.jpg" alt="Anas Heewa Mahmoud" />
-          <div>
-            <p class="kicker">Curriculum Vitae · Erbil, Iraq</p>
-            <h1>Anas Heewa<br />Mahmoud</h1>
+  <main id="top" class="container">
+    <!-- Hero Bento -->
+    <section class="hero-bento">
+      <div class="hero-card tilt-card">
+        <div class="hero-top">
+          <img class="portrait" src="assets/avatar.jpg" alt="Anas Heewa Mahmoud" />
+          <div class="hero-badges">
+            <span class="badge badge-lime">Available for Projects</span>
+            <span class="badge">Erbil, Iraq</span>
           </div>
         </div>
-        <p class="role">Founder, Gala Tourism · Motion Designer &amp; Marketer</p>
-      </div>
-      <div class="masthead-right">
-        <p class="bio">
-          I'm an entrepreneur based in Erbil working across tourism, digital marketing, and motion design. I've been in the tourism industry since 2023 and now run Gala Tourism—handling everything from ad campaigns and social reels to booking trips and supporting guests directly. I also have hands-on experience in cross-border logistics, bringing goods from China to the Kurdistan Region.
+
+        <h1>Anas Heewa Mahmoud</h1>
+        <p class="subtitle">
+          Entrepreneur · Founder of <span class="accent">Gala Tourism</span> · Motion Graphics, Paid Ads &amp; AI
         </p>
-        <dl class="contact-list">
-          <div>
-            <dt>Email</dt>
-            <dd><a href="mailto:anasheewa@gmail.com">anasheewa@gmail.com</a></dd>
+        <p class="bio">
+          I build and run things from the ground up. In tourism since 2023, I now run Gala Tourism in Erbil—handling marketing, paid ads, motion graphics, trip operations, and customer support myself. I also bring hands-on experience in cross-border logistics from China to the Kurdistan Region.
+        </p>
+
+        <div class="cta-row no-print">
+          <a class="btn-primary" href="tel:+9647517819424">Call +964 751 781 9424</a>
+          <a class="btn-secondary" href="https://wa.me/9647517819424" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-secondary" href="mailto:anasheewa@gmail.com">anasheewa@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="stat-card tilt-card">
+          <span class="stat-label">Direct Contact</span>
+          <a class="stat-link" href="tel:+9647517819424">+964 751 781 9424</a>
+          <a class="stat-sub" href="mailto:anasheewa@gmail.com">anasheewa@gmail.com</a>
+        </div>
+
+        <div class="stat-card tilt-card">
+          <span class="stat-label">Languages</span>
+          <div class="lang-pills">
+            <button class="lang-pill active" data-lang="English — Fluent (100%)" type="button">English</button>
+            <button class="lang-pill" data-lang="Kurdish — Fluent (100%)" type="button">Kurdish</button>
+            <button class="lang-pill" data-lang="Iraqi Arabic — Intermediate (50%)" type="button">Iraqi Arabic</button>
           </div>
-          <div>
-            <dt>Location</dt>
-            <dd>Erbil, Kurdistan Region, Iraq</dd>
-          </div>
-          <div>
-            <dt>Domain</dt>
-            <dd><a href="https://anasballak.cv" target="_blank" rel="noopener">anasballak.cv</a></dd>
-          </div>
-        </dl>
+          <p class="lang-readout" id="langReadout">English — Fluent (100%)</p>
+        </div>
       </div>
     </section>
 
-    <div class="rule"></div>
-
-    <section class="cv-grid">
-      <div class="cv-main">
-        <div class="block">
-          <div class="section-head">
-            <h2 class="section-label">Experience</h2>
-            <div class="filter-bar no-print" role="tablist" aria-label="Filter experience">
-              <button class="filter-btn active" data-filter="all" type="button">All</button>
-              <button class="filter-btn" data-filter="tourism" type="button">Tourism</button>
-              <button class="filter-btn" data-filter="marketing" type="button">Marketing &amp; Motion</button>
-              <button class="filter-btn" data-filter="logistics" type="button">Logistics</button>
-            </div>
-          </div>
-
-          <div class="role-list">
-            <article class="role-item interactive-card" data-tags="tourism marketing">
-              <div class="role-header">
-                <div>
-                  <h3>Founder</h3>
-                  <p class="company">Gala Tourism — Erbil, Iraq</p>
-                </div>
-                <span class="period">2026 — Present</span>
-              </div>
-              <ul class="notes">
-                <li>Run the business day to day—planning trips, talking directly with travelers, and handling customer support.</li>
-                <li>Create all promotional reels, motion graphics, and paid ad campaigns myself using After Effects, Premiere Pro, and Photoshop.</li>
-              </ul>
-            </article>
-
-            <article class="role-item interactive-card" data-tags="tourism marketing">
-              <div class="role-header">
-                <div>
-                  <h3>Tourism, Page Marketing &amp; Paid Ads</h3>
-                  <p class="company">Tourism Industry — Kurdistan Region, Iraq</p>
-                </div>
-                <span class="period">2023 — Present</span>
-              </div>
-              <ul class="notes">
-                <li>Three years of hands-on work in tourism operations, social page growth, and paid advertising across the Kurdistan Region.</li>
-                <li>Edited commercial videos and motion graphics tailored for social feeds and direct customer inquiries.</li>
-              </ul>
-            </article>
-
-            <article class="role-item interactive-card" data-tags="logistics">
-              <div class="role-header">
-                <div>
-                  <h3>Logistics &amp; Import Coordination</h3>
-                  <p class="company">China → Kurdistan Region</p>
-                </div>
-                <span class="period">Logistics</span>
-              </div>
-              <ul class="notes">
-                <li>Coordinated product sourcing, supplier communication, and freight shipping from China into the Kurdistan Region.</li>
-                <li>Tracked shipments and managed delivery schedules from order to arrival.</li>
-              </ul>
-            </article>
-          </div>
+    <!-- Interactive Experience Section -->
+    <section class="section reveal">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Track Record</p>
+          <h2>Experience</h2>
         </div>
-
-        <div class="block">
-          <h2 class="section-label">What I Do — Click to Expand</h2>
-          <div class="work-list">
-            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
-              <div class="work-head">
-                <h3>Page Marketing &amp; Paid Ads</h3>
-                <span class="work-meta">Pages · Ads · Growth</span>
-              </div>
-              <p>Running paid ad campaigns, managing social pages, and turning comments and DMs into real bookings.</p>
-              <div class="work-details">
-                <span>Focus:</span> Ad reels, audience targeting, page growth, and direct customer support.
-              </div>
-            </article>
-
-            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
-              <div class="work-head">
-                <h3>Motion Graphics &amp; Video Editing</h3>
-                <span class="work-meta">After Effects · Premiere Pro · Photoshop</span>
-              </div>
-              <p>Cutting reels, commercial edits, and motion graphics built for social pages and brand campaigns.</p>
-              <div class="work-details">
-                <span>Tools:</span> Adobe After Effects, Adobe Premiere Pro, Adobe Photoshop.
-              </div>
-            </article>
-
-            <article class="work-item expandable" tabindex="0" role="button" aria-expanded="false">
-              <div class="work-head">
-                <h3>Practical AI Workflows</h3>
-                <span class="work-meta">AI Tools · Automation</span>
-              </div>
-              <p>Using AI tools every day to speed up content production, ad concepts, and customer support.</p>
-              <div class="work-details">
-                <span>Focus:</span> AI-assisted media production, fast copy &amp; creative workflows.
-              </div>
-            </article>
-          </div>
+        <div class="tabs no-print" role="tablist" aria-label="Filter experience">
+          <button class="tab-btn active" data-filter="all" type="button">All</button>
+          <button class="tab-btn" data-filter="tourism" type="button">Tourism</button>
+          <button class="tab-btn" data-filter="marketing" type="button">Ads &amp; Motion</button>
+          <button class="tab-btn" data-filter="logistics" type="button">Logistics</button>
         </div>
       </div>
 
-      <aside class="cv-side">
-        <div class="block">
-          <h2 class="section-label">Core Skills</h2>
-          <ul class="plain-list">
-            <li>Page Marketing &amp; Paid Ads</li>
-            <li>Adobe After Effects (Motion Graphics)</li>
-            <li>Adobe Premiere Pro (Video Editing)</li>
-            <li>Adobe Photoshop</li>
-            <li>Applied AI &amp; Automation</li>
-            <li>Entrepreneurship &amp; Brand Building</li>
-            <li>Tourism &amp; Client Operations</li>
-            <li>Cross-Border Logistics (China–Kurdistan)</li>
-            <li>Customer Support</li>
+      <div class="cards-grid">
+        <article class="exp-card tilt-card" data-tags="tourism marketing">
+          <div class="exp-top">
+            <span class="exp-tag">2026 — Present</span>
+            <span class="exp-loc">Erbil, Iraq</span>
+          </div>
+          <h3>Founder — Gala Tourism</h3>
+          <p class="exp-desc">
+            Running my own tourism business independently—managing trip planning, customer support, social page growth, and paid ad campaigns.
+          </p>
+          <ul class="exp-list">
+            <li>Direct guest communication, bookings, and itinerary management.</li>
+            <li>In-house ad reels, motion graphics, and visuals in After Effects, Premiere Pro &amp; Photoshop.</li>
           </ul>
+        </article>
+
+        <article class="exp-card tilt-card" data-tags="tourism marketing">
+          <div class="exp-top">
+            <span class="exp-tag">2023 — Present</span>
+            <span class="exp-loc">Kurdistan Region</span>
+          </div>
+          <h3>Tourism, Page Marketing &amp; Paid Ads</h3>
+          <p class="exp-desc">
+            Three years in tourism operations and digital marketing—growing social pages, running paid ads, and turning inquiries into bookings.
+          </p>
+          <ul class="exp-list">
+            <li>Managed social pages, ad creatives, and direct customer support.</li>
+            <li>Produced commercial video edits and motion graphics for campaigns.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card tilt-card" data-tags="logistics">
+          <div class="exp-top">
+            <span class="exp-tag">Logistics</span>
+            <span class="exp-loc">China → Kurdistan</span>
+          </div>
+          <h3>Cross-Border Logistics &amp; Imports</h3>
+          <p class="exp-desc">
+            Coordinated sourcing, supplier communication, and freight shipping to bring goods from China into the Kurdistan Region.
+          </p>
+          <ul class="exp-list">
+            <li>Handled shipment tracking, supplier coordination, and delivery timelines.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Skills & Craft Showcase -->
+    <section class="section reveal">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Interactive Toolkit</p>
+          <h2>Skills &amp; Craft</h2>
+        </div>
+        <p class="hint no-print">Click any skill to inspect how I use it</p>
+      </div>
+
+      <div class="skills-interactive">
+        <div class="skill-chips" id="skillChips">
+          <button class="skill-chip active" data-skill="ads" type="button">Page Marketing &amp; Paid Ads</button>
+          <button class="skill-chip" data-skill="ae" type="button">After Effects</button>
+          <button class="skill-chip" data-skill="pr" type="button">Premiere Pro</button>
+          <button class="skill-chip" data-skill="ps" type="button">Photoshop</button>
+          <button class="skill-chip" data-skill="ai" type="button">AI Workflows</button>
+          <button class="skill-chip" data-skill="tourism" type="button">Tourism &amp; Support</button>
+          <button class="skill-chip" data-skill="logistics" type="button">China–Kurdistan Logistics</button>
         </div>
 
-        <div class="block">
-          <h2 class="section-label">Languages</h2>
-          <dl class="lang-table">
-            <div>
-              <dt>English</dt>
-              <dd>Fluent</dd>
-            </div>
-            <div>
-              <dt>Kurdish</dt>
-              <dd>Fluent</dd>
-            </div>
-            <div>
-              <dt>Iraqi Arabic</dt>
-              <dd>Intermediate (50%)</dd>
-            </div>
-          </dl>
+        <div class="skill-panel tilt-card" id="skillPanel">
+          <span class="panel-kicker" id="panelKicker">Growth &amp; Campaigns</span>
+          <h3 id="panelTitle">Page Marketing &amp; Paid Ads</h3>
+          <p id="panelDesc">
+            I manage social pages end to end—building ad creatives, running paid campaigns, testing hooks, and handling DMs and customer support to turn attention into real bookings.
+          </p>
         </div>
-      </aside>
+      </div>
     </section>
 
     <footer class="footer no-print">
-      <span>Anas Heewa Mahmoud · <span id="year"></span></span>
-      <a href="mailto:anasheewa@gmail.com">anasheewa@gmail.com</a>
+      <span>© <span id="year"></span> Anas Heewa Mahmoud · Erbil, Iraq</span>
+      <div class="footer-links">
+        <a href="tel:+9647517819424">+964 751 781 9424</a>
+        <a href="mailto:anasheewa@gmail.com">anasheewa@gmail.com</a>
+      </div>
     </footer>
   </main>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite">Email copied to clipboard</div>
   <script src="script.js"></script>
 </body>
 </html>

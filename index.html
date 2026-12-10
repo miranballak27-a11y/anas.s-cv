@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anas Heewa Mahmoud</title>
-  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Motion Graphics, Paid Ads & AI Specialist in Erbil, Iraq." />
+  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Marketing Manager, Page Manager, Customer Support, Motion Graphics & AI Specialist." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <svg class="bg-circuit" viewBox="0 0 1200 1200" fill="none" aria-hidden="true">
     <path d="M90 120 H340 L410 190 H780" stroke="#3fe8d6" stroke-width="1.2" opacity="0.28"/>
     <path d="M1110 260 H840 L760 340 H420" stroke="#3d6de0" stroke-width="1.2" opacity="0.28"/>
@@ -25,255 +26,309 @@
     <circle cx="710" cy="920" r="4" fill="#3d6de0" opacity="0.45"/>
   </svg>
 
+  <!-- Floating Interactive Control Bar -->
+  <nav class="floating-bar no-print" aria-label="Page controls">
+    <span class="live-clock" id="erbilClock">Erbil · --:--</span>
+    <div class="bar-actions">
+      <button id="langToggle" class="bar-btn bar-btn-cyan" type="button">کوردی (سۆرانی)</button>
+      <button id="printTopBtn" class="bar-btn bar-btn-gold" type="button" data-i18n="printBtn">Print PDF</button>
+    </div>
+  </nav>
+
   <main class="stage">
     <!-- CARD 1: Profile & Identity -->
-    <section id="card-profile" class="card-wrap border-cyan shimmer">
+    <section id="card-profile" class="card-wrap border-cyan shimmer tilt-card">
       <div class="card-inner">
         <div class="card-head">
           <div class="avatar-ring">
             <div class="badge-pulse"></div>
             <img src="assets/avatar.jpg" alt="Anas Heewa Mahmoud" />
           </div>
-          <span class="kicker-pill cyan">Erbil, Iraq</span>
-          <h1>Anas Heewa <span class="grad-cyan">Mahmoud</span></h1>
-          <p class="lead">
+          <span class="kicker-pill cyan" data-i18n="locationPill">Erbil, Iraq</span>
+          <h1 data-i18n="heroName">Anas Heewa <span class="grad-cyan">Mahmoud</span></h1>
+          <p class="lead" data-i18n="heroLead">
             Entrepreneur · Founder of <strong class="gold-text">Gala Tourism</strong><br />
             Marketing Manager · Page Manager · Customer Support
           </p>
-          <p class="sub-copy">
-            Working in tourism since 2023 and running Gala Tourism independently—serving as Marketing Manager, Page Manager, and Customer Support, producing motion graphics &amp; paid ads alongside China-to-Kurdistan logistics.
+          <p class="sub-copy" data-i18n="heroBio">
+            Working in tourism since 2023 and running Gala Tourism independently in Erbil—handling page marketing, paid ad campaigns, motion graphics, trip operations, and customer support, alongside cross-border logistics from China to the Kurdistan Region.
           </p>
         </div>
 
-        <div class="quick-actions">
+        <div class="quick-actions no-print">
           <a class="cta-btn cta-cyan" href="tel:+9647517819424">
-            <span>Call +964 751 781 9424</span>
+            <span data-i18n="callBtn">Call +964 751 781 9424</span>
           </a>
           <div class="dual-actions">
-            <a class="pill-btn" href="https://wa.me/9647517819424" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="pill-btn" href="mailto:anasheewa@gmail.com">Email Me</a>
+            <a class="pill-btn" href="https://wa.me/9647517819424" target="_blank" rel="noopener" data-i18n="whatsappBtn">WhatsApp</a>
+            <a class="pill-btn" href="mailto:anasheewa@gmail.com" data-i18n="emailBtn">Email Me</a>
           </div>
         </div>
 
-        <div class="card-foot">Anas Heewa Mahmoud — Erbil, Kurdistan Region</div>
+        <div class="card-foot" data-i18n="foot1">Anas Heewa Mahmoud — Erbil, Kurdistan Region</div>
       </div>
     </section>
 
-    <div class="scroll-cue">
-      <span class="cue-text">Experience &amp; Ventures</span>
+    <div class="scroll-cue no-print">
+      <span class="cue-text" data-i18n="cue1">Experience &amp; Ventures</span>
       <span class="cue-line"></span>
       <a class="cue-arrow" href="#card-experience" aria-label="Scroll to experience">↓</a>
     </div>
 
-    <!-- CARD 2: Experience (Gold / VIP Theme) -->
-    <section id="card-experience" class="card-wrap border-gold shimmer">
+    <!-- CARD 2: Experience with Interactive Filter Tabs -->
+    <section id="card-experience" class="card-wrap border-gold shimmer tilt-card">
       <div class="card-inner">
         <div class="card-head">
           <div class="icon-circle gold-circle">
             <div class="badge-pulse gold-pulse"></div>
             <span>★</span>
           </div>
-          <span class="kicker-pill gold">Track Record</span>
-          <h2>Work &amp; <span class="grad-gold">Experience</span></h2>
-          <p class="sub-copy">Building brands, running ad campaigns, and managing operations firsthand.</p>
+          <span class="kicker-pill gold" data-i18n="expKicker">Track Record</span>
+          <h2 data-i18n="expTitle">Work &amp; <span class="grad-gold">Experience</span></h2>
+          <p class="sub-copy" data-i18n="expSub">Filter by area to explore my roles in tourism, marketing, and logistics.</p>
+        </div>
+
+        <div class="filter-tabs no-print" role="tablist" aria-label="Filter experience">
+          <button class="filter-tab active" data-filter="all" type="button" data-i18n="tabAll">All</button>
+          <button class="filter-tab" data-filter="tourism" type="button" data-i18n="tabTourism">Tourism</button>
+          <button class="filter-tab" data-filter="marketing" type="button" data-i18n="tabMarketing">Marketing</button>
+          <button class="filter-tab" data-filter="logistics" type="button" data-i18n="tabLogistics">Logistics</button>
         </div>
 
         <div class="tier-stack">
-          <article class="tier-box featured-gold">
-            <div class="ribbon">2026 — Present</div>
+          <article class="tier-box featured-gold" data-tags="tourism marketing">
+            <div class="ribbon" data-i18n="galaDate">2026 — Present</div>
             <div class="tier-top">
-              <h3>Gala Tourism</h3>
-              <span class="tier-sub">Founder · Erbil, Iraq</span>
+              <h3 data-i18n="galaTitle">Gala Tourism</h3>
+              <span class="tier-sub" data-i18n="galaRole">Founder · Erbil, Iraq</span>
             </div>
-            <p class="tier-desc">
-              Running my own tourism business end to end—working as Marketing Manager, Page Manager, and Customer Support while managing bookings and paid ad campaigns.
+            <p class="tier-desc" data-i18n="galaDesc">
+              Running my own tourism business independently—acting as Marketing Manager, Page Manager, and Customer Support while managing bookings, trip planning, and paid ad campaigns.
             </p>
+            <ul class="tier-bullets">
+              <li data-i18n="galaB1">Manage social media pages, ad budgets, and creative reels end to end.</li>
+              <li data-i18n="galaB2">Handle direct traveler inquiries, trip coordination, and after-sales support.</li>
+            </ul>
             <div class="mini-tags">
-              <span>Marketing Manager</span>
-              <span>Page Manager</span>
-              <span>Customer Support</span>
+              <span data-i18n="tagMM">Marketing Manager</span>
+              <span data-i18n="tagPM">Page Manager</span>
+              <span data-i18n="tagCS">Customer Support</span>
             </div>
           </article>
 
-          <article class="tier-box">
+          <article class="tier-box" data-tags="tourism marketing">
             <div class="tier-top">
-              <h3>Marketing, Page Manager &amp; Support</h3>
-              <span class="tier-sub">2023 — Present</span>
+              <h3 data-i18n="tourismTitle">Tourism, Page Marketing &amp; Ads</h3>
+              <span class="tier-sub" data-i18n="tourismDate">2023 — Present</span>
             </div>
-            <p class="tier-desc">
-              3+ years in tourism operations, social page management, paid ads, and direct customer support—turning inquiries into confirmed bookings.
+            <p class="tier-desc" data-i18n="tourismDesc">
+              Three+ years in tourism operations, social page growth, paid advertising, and direct customer support—converting social inquiries into confirmed bookings.
             </p>
+            <ul class="tier-bullets">
+              <li data-i18n="tourismB1">Produced promotional video edits and motion graphics for active brand pages.</li>
+              <li data-i18n="tourismB2">Managed client communication and booking pipelines across the Kurdistan Region.</li>
+            </ul>
+          </article>
+
+          <article class="tier-box" data-tags="logistics">
+            <div class="tier-top">
+              <h3 data-i18n="logTitle">Cross-Border Logistics</h3>
+              <span class="tier-sub" data-i18n="logDate">China → Kurdistan</span>
+            </div>
+            <p class="tier-desc" data-i18n="logDesc">
+              Coordinated supplier communication, product sourcing, and freight shipping to import commercial goods from China into the Kurdistan Region.
+            </p>
+            <ul class="tier-bullets">
+              <li data-i18n="logB1">Tracked shipments, delivery schedules, and fulfillment from factory to arrival.</li>
+            </ul>
           </article>
         </div>
 
-        <div class="card-foot">Gala Tourism — Since 2023 in Tourism</div>
+        <div class="card-foot" data-i18n="foot2">Gala Tourism · Tourism since 2023 · Logistics</div>
       </div>
     </section>
 
-    <div class="scroll-cue">
-      <span class="cue-text">Skills &amp; Creative Stack</span>
+    <div class="scroll-cue no-print">
+      <span class="cue-text" data-i18n="cue2">Skills &amp; Creative Stack</span>
       <span class="cue-line"></span>
       <a class="cue-arrow" href="#card-skills" aria-label="Scroll to skills">↓</a>
     </div>
 
-    <!-- CARD 3: Skills & Interactive Stack (Violet Theme) -->
-    <section id="card-skills" class="card-wrap border-violet shimmer">
+    <!-- CARD 3: Interactive Skills & Creative Stack -->
+    <section id="card-skills" class="card-wrap border-violet shimmer tilt-card">
       <div class="card-inner">
         <div class="card-head">
           <div class="icon-circle violet-circle">
             <div class="badge-pulse violet-pulse"></div>
             <span>AI</span>
           </div>
-          <span class="kicker-pill violet">Creative &amp; Tech</span>
-          <h2>Skills &amp; <span class="grad-violet">Craft</span></h2>
-          <p class="sub-copy">Tap any skill row to inspect tools and workflow details.</p>
+          <span class="kicker-pill violet" data-i18n="skillsKicker">Creative &amp; Tech</span>
+          <h2 data-i18n="skillsTitle">Skills &amp; <span class="grad-violet">Craft</span></h2>
+          <p class="sub-copy" data-i18n="skillsSub">Tap any skill row to inspect how I use it in real work.</p>
         </div>
 
         <div class="link-stack">
-          <button class="link-row active" type="button" data-detail="Serving as Marketing Manager &amp; Page Manager—running full social growth, paid ad campaigns, and direct customer support to convert DMs into bookings.">
+          <button class="link-row active" type="button" data-skill="marketing">
             <div class="row-main">
-              <span class="row-title">Marketing Manager &amp; Page Manager</span>
-              <span class="row-meta">Paid Ads · Page Growth · Customer Support</span>
+              <span class="row-title" data-i18n="sk1Title">Marketing Manager &amp; Page Manager</span>
+              <span class="row-meta" data-i18n="sk1Meta">Paid Ads · Page Growth · Customer Support</span>
             </div>
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-detail="Creating kinetic typography, animated promos, and social-first motion graphics for brand pages.">
+          <button class="link-row" type="button" data-skill="ae">
             <div class="row-main">
-              <span class="row-title">Adobe After Effects</span>
-              <span class="row-meta">Motion Graphics</span>
+              <span class="row-title" data-i18n="sk2Title">Adobe After Effects</span>
+              <span class="row-meta" data-i18n="sk2Meta">Motion Graphics &amp; Animated Ads</span>
             </div>
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-detail="Fast, high-retention commercial video editing, audio syncing, and color finishing for reels and ads.">
+          <button class="link-row" type="button" data-skill="pr">
             <div class="row-main">
-              <span class="row-title">Adobe Premiere Pro</span>
-              <span class="row-meta">Video Editing</span>
+              <span class="row-title" data-i18n="sk3Title">Adobe Premiere Pro</span>
+              <span class="row-meta" data-i18n="sk3Meta">Video Editing &amp; Commercial Reels</span>
             </div>
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-detail="Designing high-converting ad visuals, social graphics, and thumbnails built for mobile feeds.">
+          <button class="link-row" type="button" data-skill="ps">
             <div class="row-main">
-              <span class="row-title">Adobe Photoshop</span>
-              <span class="row-meta">Visual Design</span>
+              <span class="row-title" data-i18n="sk4Title">Adobe Photoshop</span>
+              <span class="row-meta" data-i18n="sk4Meta">Social Visuals &amp; Brand Graphics</span>
             </div>
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-detail="Using modern AI tools every day to speed up content creation, ad concepts, and customer support.">
+          <button class="link-row" type="button" data-skill="ai">
             <div class="row-main">
-              <span class="row-title">Applied AI Workflows</span>
-              <span class="row-meta">AI Specialist · Automation</span>
+              <span class="row-title" data-i18n="sk5Title">Applied AI Workflows</span>
+              <span class="row-meta" data-i18n="sk5Meta">AI Specialist · Content &amp; Automation</span>
             </div>
             <span class="row-chev">›</span>
           </button>
         </div>
 
-        <div class="detail-drawer" id="skillDetail">
-          Serving as Marketing Manager &amp; Page Manager—running full social growth, paid ad campaigns, and direct customer support to convert DMs into bookings.
+        <div class="detail-drawer" id="skillDetail" data-i18n="sk1Detail">
+          Serving as Marketing Manager &amp; Page Manager—running full social growth, paid ad campaigns, and direct customer support to turn DMs into bookings.
         </div>
 
-        <div class="card-foot">Adobe Creative Cloud + Applied AI</div>
+        <div class="card-foot" data-i18n="foot3">Adobe Creative Cloud · Paid Ads · Applied AI</div>
       </div>
     </section>
 
-    <div class="scroll-cue">
-      <span class="cue-text">Cross-Border Logistics</span>
+    <div class="scroll-cue no-print">
+      <span class="cue-text" data-i18n="cue3">Capabilities &amp; Logistics</span>
       <span class="cue-line"></span>
-      <a class="cue-arrow" href="#card-logistics" aria-label="Scroll to logistics">↓</a>
+      <a class="cue-arrow" href="#card-logistics" aria-label="Scroll to capabilities">↓</a>
     </div>
 
-    <!-- CARD 4: China -> Kurdistan Logistics (Amber Theme) -->
-    <section id="card-logistics" class="card-wrap border-amber shimmer">
+    <!-- CARD 4: Expandable Capabilities & China Logistics -->
+    <section id="card-logistics" class="card-wrap border-amber shimmer tilt-card">
       <div class="card-inner">
         <div class="card-head">
           <div class="icon-circle amber-circle">
             <div class="badge-pulse amber-pulse"></div>
             <span>⇄</span>
           </div>
-          <span class="kicker-pill amber">Global Trade</span>
-          <h2>China → <span class="grad-amber">Kurdistan</span></h2>
-          <p class="sub-copy">
-            Hands-on logistics experience sourcing and bringing commercial goods from China to the Kurdistan Region.
-          </p>
+          <span class="kicker-pill amber" data-i18n="capKicker">Operations</span>
+          <h2 data-i18n="capTitle">How I <span class="grad-amber">Deliver</span></h2>
+          <p class="sub-copy" data-i18n="capSub">Tap any item below to expand details.</p>
         </div>
 
-        <div class="platform-pills">
-          <span class="plat-pill p-amber">China Sourcing</span>
-          <span class="plat-pill p-orange">Freight</span>
-          <span class="plat-pill p-cyan">Kurdistan Delivery</span>
+        <div class="accordion-list">
+          <button class="accordion-item is-open" type="button" aria-expanded="true">
+            <div class="acc-head">
+              <strong data-i18n="acc1Title">China → Kurdistan Logistics</strong>
+              <span class="acc-plus">−</span>
+            </div>
+            <div class="acc-body" data-i18n="acc1Body">
+              Sourcing products in China, coordinating suppliers, managing freight routes, and tracking deliveries all the way to the Kurdistan Region.
+            </div>
+          </button>
+
+          <button class="accordion-item" type="button" aria-expanded="false">
+            <div class="acc-head">
+              <strong data-i18n="acc2Title">Social Pages &amp; Paid Advertising</strong>
+              <span class="acc-plus">+</span>
+            </div>
+            <div class="acc-body" data-i18n="acc2Body">
+              Building ad creatives, launching targeted campaigns, managing daily page content, and optimizing conversion from comments and DMs.
+            </div>
+          </button>
+
+          <button class="accordion-item" type="button" aria-expanded="false">
+            <div class="acc-head">
+              <strong data-i18n="acc3Title">Tourism &amp; Customer Support</strong>
+              <span class="acc-plus">+</span>
+            </div>
+            <div class="acc-body" data-i18n="acc3Body">
+              Planning itineraries, managing traveler bookings, and providing responsive customer support before, during, and after every trip.
+            </div>
+          </button>
         </div>
 
-        <div class="steps-list">
-          <div class="step-row">
-            <span class="step-num">1</span>
-            <p>Supplier communication, product sourcing, and order verification in China.</p>
-          </div>
-          <div class="step-row">
-            <span class="step-num">2</span>
-            <p>Freight coordination, shipment tracking, and customs/route follow-up.</p>
-          </div>
-          <div class="step-row">
-            <span class="step-num">3</span>
-            <p>End-to-end delivery scheduling and fulfillment in the Kurdistan Region.</p>
-          </div>
-        </div>
-
-        <div class="card-foot">Cross-Border Logistics &amp; Import Operations</div>
+        <div class="card-foot" data-i18n="foot4">End-to-End Execution</div>
       </div>
     </section>
 
-    <div class="scroll-cue">
-      <span class="cue-text">Languages &amp; Contact</span>
+    <div class="scroll-cue no-print">
+      <span class="cue-text" data-i18n="cue4">Languages, Contact &amp; PDF</span>
       <span class="cue-line"></span>
-      <a class="cue-arrow" href="#card-contact" aria-label="Scroll to contact">↓</a>
+      <a class="cue-arrow" href="#card-contact" aria-label="Scroll to contact and PDF">↓</a>
     </div>
 
-    <!-- CARD 5: Languages & Direct Contact -->
-    <section id="card-contact" class="card-wrap border-cyan shimmer">
+    <!-- CARD 5: Languages, Direct Contact & Print PDF Section -->
+    <section id="card-contact" class="card-wrap border-cyan shimmer tilt-card">
       <div class="card-inner">
         <div class="card-head">
-          <span class="kicker-pill cyan">Languages &amp; Connect</span>
-          <h2>Let's <span class="grad-cyan">Work Together</span></h2>
+          <span class="kicker-pill cyan" data-i18n="contactKicker">Languages &amp; Connect</span>
+          <h2 data-i18n="contactTitle">Let's <span class="grad-cyan">Work Together</span></h2>
         </div>
 
         <div class="lang-grid">
           <div class="lang-box">
-            <strong>English</strong>
-            <span>Fluent</span>
+            <strong data-i18n="langEn">English</strong>
+            <span data-i18n="langFluent">Fluent</span>
           </div>
           <div class="lang-box">
-            <strong>Kurdish</strong>
-            <span>Fluent</span>
+            <strong data-i18n="langKu">Kurdish</strong>
+            <span data-i18n="langFluent2">Fluent</span>
           </div>
           <div class="lang-box">
-            <strong>Iraqi Arabic</strong>
+            <strong data-i18n="langAr">Iraqi Arabic</strong>
             <span>50%</span>
           </div>
         </div>
 
         <div class="contact-box">
           <a class="contact-item" href="tel:+9647517819424">
-            <span>Phone</span>
-            <strong>+964 751 781 9424</strong>
+            <span data-i18n="phoneLabel">Phone</span>
+            <strong dir="ltr">+964 751 781 9424</strong>
           </a>
           <a class="contact-item" href="mailto:anasheewa@gmail.com">
-            <span>Email</span>
-            <strong>anasheewa@gmail.com</strong>
+            <span data-i18n="emailLabel">Email</span>
+            <strong dir="ltr">anasheewa@gmail.com</strong>
           </a>
         </div>
 
-        <a class="cta-btn cta-gold" href="https://wa.me/9647517819424" target="_blank" rel="noopener">
+        <div class="pdf-section no-print">
+          <div class="pdf-info">
+            <strong data-i18n="pdfTitle">Print / Save CV as PDF</strong>
+            <span data-i18n="pdfSub">Export a clean, formatted PDF copy of this CV directly from your browser.</span>
+          </div>
+          <button id="printCardBtn" class="cta-btn cta-cyan" type="button" data-i18n="pdfBtn">Print / Save PDF File</button>
+        </div>
+
+        <a class="cta-btn cta-gold no-print" href="https://wa.me/9647517819424" target="_blank" rel="noopener" data-i18n="waCta">
           Message on WhatsApp
         </a>
 
-        <div class="card-foot">Anas Heewa Mahmoud · Erbil, Iraq</div>
+        <div class="card-foot" data-i18n="foot5">Anas Heewa Mahmoud · Erbil, Iraq</div>
       </div>
     </section>
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

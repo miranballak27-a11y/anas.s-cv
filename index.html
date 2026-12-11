@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anas Heewa Mahmoud</title>
-  <meta name="description" content="Anas Heewa Mahmoud — Entrepreneur, Founder of Gala Tourism, Marketing Manager, Page Manager, Customer Support, Motion Graphics & AI Specialist." />
+  <meta name="description" content="Anas Heewa Mahmoud: Founder of Gala Tourism in Erbil. Marketing & Page Manager, Customer Support, Motion Graphics, and China-to-Kurdistan commercial logistics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="scroll-progress no-print" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <svg class="bg-circuit" viewBox="0 0 1200 1200" fill="none" aria-hidden="true">
     <path d="M90 120 H340 L410 190 H780" stroke="#3fe8d6" stroke-width="1.2" opacity="0.28"/>
     <path d="M1110 260 H840 L760 340 H420" stroke="#3d6de0" stroke-width="1.2" opacity="0.28"/>
@@ -31,28 +30,31 @@
   <nav class="floating-bar no-print" aria-label="Page controls">
     <span class="live-clock" id="erbilClock">Erbil · --:--</span>
     <div class="bar-actions">
-      <button id="langToggle" class="bar-btn bar-btn-cyan" type="button">کوردی (سۆرانی)</button>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="ckb" aria-pressed="false">کوردی</button>
+        <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false">العربية</button>
+      </div>
       <button id="printTopBtn" class="bar-btn bar-btn-gold" type="button" data-i18n="printBtn">Print PDF</button>
     </div>
   </nav>
 
   <main class="stage">
     <!-- CARD 1: Profile & Identity -->
-    <section id="card-profile" class="card-wrap border-cyan shimmer tilt-card">
+    <section id="card-profile" class="card-wrap border-cyan">
       <div class="card-inner">
         <div class="card-head">
           <div class="avatar-ring">
-            <div class="badge-pulse"></div>
             <img src="assets/avatar.jpg" alt="Anas Heewa Mahmoud" />
           </div>
           <span class="kicker-pill cyan" data-i18n="locationPill">Erbil, Iraq</span>
           <h1 data-i18n="heroName">Anas Heewa <span class="grad-cyan">Mahmoud</span></h1>
           <p class="lead" data-i18n="heroLead">
-            Entrepreneur · Founder of <strong class="gold-text">Gala Tourism</strong><br />
-            Marketing Manager · Page Manager · Customer Support
+            Founder of <strong class="gold-text">Gala Tourism</strong><br />
+            Marketing &amp; Page Manager · Customer Support
           </p>
           <p class="sub-copy" data-i18n="heroBio">
-            Working in tourism since 2023 and running Gala Tourism independently in Erbil—handling page marketing, paid ad campaigns, motion graphics, trip operations, and customer support, alongside cross-border logistics from China to the Kurdistan Region.
+            In Erbil's tourism sector since 2023. I run Gala Tourism end to end: Meta &amp; TikTok ad campaigns, motion reels, trip bookings, and direct client support, alongside commercial freight sourcing from China to the Kurdistan Region.
           </p>
         </div>
 
@@ -62,11 +64,11 @@
           </a>
           <div class="dual-actions">
             <a class="pill-btn" href="https://wa.me/9647517819424" target="_blank" rel="noopener" data-i18n="whatsappBtn">WhatsApp</a>
-            <a class="pill-btn" href="mailto:anasheewa@gmail.com" data-i18n="emailBtn">Email Me</a>
+            <a class="pill-btn" href="mailto:anasheewa@gmail.com" data-i18n="emailBtn">Email</a>
           </div>
         </div>
 
-        <div class="card-foot" data-i18n="foot1">Anas Heewa Mahmoud — Erbil, Kurdistan Region</div>
+        <div class="card-foot" data-i18n="foot1">Kurdish · English · Arabic · Direct Calls &amp; WhatsApp</div>
       </div>
     </section>
 
@@ -77,37 +79,32 @@
     </div>
 
     <!-- CARD 2: Experience with Interactive Filter Tabs -->
-    <section id="card-experience" class="card-wrap border-gold shimmer tilt-card">
+    <section id="card-experience" class="card-wrap border-gold">
       <div class="card-inner">
         <div class="card-head">
-          <div class="icon-circle gold-circle">
-            <div class="badge-pulse gold-pulse"></div>
-            <span>★</span>
-          </div>
           <span class="kicker-pill gold" data-i18n="expKicker">Track Record</span>
           <h2 data-i18n="expTitle">Work &amp; <span class="grad-gold">Experience</span></h2>
-          <p class="sub-copy" data-i18n="expSub">Filter by area to explore my roles in tourism, marketing, and logistics.</p>
         </div>
 
         <div class="filter-tabs no-print" role="tablist" aria-label="Filter experience">
-          <button class="filter-tab active" data-filter="all" type="button" data-i18n="tabAll">All</button>
-          <button class="filter-tab" data-filter="tourism" type="button" data-i18n="tabTourism">Tourism</button>
-          <button class="filter-tab" data-filter="marketing" type="button" data-i18n="tabMarketing">Marketing</button>
-          <button class="filter-tab" data-filter="logistics" type="button" data-i18n="tabLogistics">Logistics</button>
+          <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all" type="button" data-i18n="tabAll">All</button>
+          <button class="filter-tab" role="tab" aria-selected="false" data-filter="tourism" type="button" data-i18n="tabTourism">Tourism</button>
+          <button class="filter-tab" role="tab" aria-selected="false" data-filter="marketing" type="button" data-i18n="tabMarketing">Marketing</button>
+          <button class="filter-tab" role="tab" aria-selected="false" data-filter="logistics" type="button" data-i18n="tabLogistics">Logistics</button>
         </div>
 
         <div class="tier-stack">
           <article class="tier-box featured-gold" data-tags="tourism marketing">
-            <div class="ribbon" data-i18n="galaDate">2026 — Present</div>
+            <div class="ribbon" data-i18n="galaDate">2026 – Present</div>
             <div class="tier-top">
               <h3 data-i18n="galaTitle">Gala Tourism</h3>
               <span class="tier-sub" data-i18n="galaRole">Founder · Erbil, Iraq</span>
             </div>
             <p class="tier-desc" data-i18n="galaDesc">
-              Running my own tourism business independently—acting as Marketing Manager, Page Manager, and Customer Support while managing bookings, trip planning, and paid ad campaigns.
+              Independent travel agency in Erbil: I run Meta and TikTok ad campaigns, shoot and edit promo reels, quote itineraries, and handle traveler bookings and support directly.
             </p>
             <ul class="tier-bullets">
-              <li data-i18n="galaB1">Manage social media pages, ad budgets, and creative reels end to end.</li>
+              <li data-i18n="galaB1">Manage social media pages, ad budgets, and creative reels from concept to launch.</li>
               <li data-i18n="galaB2">Handle direct traveler inquiries, trip coordination, and after-sales support.</li>
             </ul>
             <div class="mini-tags">
@@ -120,14 +117,14 @@
           <article class="tier-box" data-tags="tourism marketing">
             <div class="tier-top">
               <h3 data-i18n="tourismTitle">Tourism, Page Marketing &amp; Ads</h3>
-              <span class="tier-sub" data-i18n="tourismDate">2023 — Present</span>
+              <span class="tier-sub" data-i18n="tourismDate">2023 – Present</span>
             </div>
             <p class="tier-desc" data-i18n="tourismDesc">
-              Three+ years in tourism operations, social page growth, paid advertising, and direct customer support—converting social inquiries into confirmed bookings.
+              Over three years in tourism operations, social page growth, paid advertising, and direct customer support, turning social inquiries into confirmed bookings.
             </p>
             <ul class="tier-bullets">
               <li data-i18n="tourismB1">Produced promotional video edits and motion graphics for active brand pages.</li>
-              <li data-i18n="tourismB2">Managed client communication and booking pipelines across the Kurdistan Region.</li>
+              <li data-i18n="tourismB2">Managed client communication and trip bookings across the Kurdistan Region.</li>
             </ul>
           </article>
 
@@ -137,10 +134,10 @@
               <span class="tier-sub" data-i18n="logDate">China → Kurdistan</span>
             </div>
             <p class="tier-desc" data-i18n="logDesc">
-              Coordinated supplier communication, product sourcing, and freight shipping to import commercial goods from China into the Kurdistan Region.
+              Sourced commercial goods in China, coordinated factory and supplier orders with freight forwarders, and tracked cargo through customs to Kurdistan delivery.
             </p>
             <ul class="tier-bullets">
-              <li data-i18n="logB1">Tracked shipments, delivery schedules, and fulfillment from factory to arrival.</li>
+              <li data-i18n="logB1">Tracked shipments, delivery schedules, and customs arrival from factory to Erbil.</li>
             </ul>
           </article>
         </div>
@@ -156,20 +153,15 @@
     </div>
 
     <!-- CARD 3: Interactive Skills & Creative Stack -->
-    <section id="card-skills" class="card-wrap border-violet shimmer tilt-card">
+    <section id="card-skills" class="card-wrap border-violet">
       <div class="card-inner">
         <div class="card-head">
-          <div class="icon-circle violet-circle">
-            <div class="badge-pulse violet-pulse"></div>
-            <span>AI</span>
-          </div>
           <span class="kicker-pill violet" data-i18n="skillsKicker">Creative &amp; Tech</span>
           <h2 data-i18n="skillsTitle">Skills &amp; <span class="grad-violet">Craft</span></h2>
-          <p class="sub-copy" data-i18n="skillsSub">Tap any skill row to inspect how I use it in real work.</p>
         </div>
 
         <div class="link-stack">
-          <button class="link-row active" type="button" data-skill="marketing">
+          <button class="link-row active" type="button" aria-pressed="true" data-skill="marketing">
             <div class="row-main">
               <span class="row-title" data-i18n="sk1Title">Marketing Manager &amp; Page Manager</span>
               <span class="row-meta" data-i18n="sk1Meta">Paid Ads · Page Growth · Customer Support</span>
@@ -177,7 +169,7 @@
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-skill="ae">
+          <button class="link-row" type="button" aria-pressed="false" data-skill="ae">
             <div class="row-main">
               <span class="row-title" data-i18n="sk2Title">Adobe After Effects</span>
               <span class="row-meta" data-i18n="sk2Meta">Motion Graphics &amp; Animated Ads</span>
@@ -185,7 +177,7 @@
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-skill="pr">
+          <button class="link-row" type="button" aria-pressed="false" data-skill="pr">
             <div class="row-main">
               <span class="row-title" data-i18n="sk3Title">Adobe Premiere Pro</span>
               <span class="row-meta" data-i18n="sk3Meta">Video Editing &amp; Commercial Reels</span>
@@ -193,7 +185,7 @@
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-skill="ps">
+          <button class="link-row" type="button" aria-pressed="false" data-skill="ps">
             <div class="row-main">
               <span class="row-title" data-i18n="sk4Title">Adobe Photoshop</span>
               <span class="row-meta" data-i18n="sk4Meta">Social Visuals &amp; Brand Graphics</span>
@@ -201,7 +193,7 @@
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-skill="office">
+          <button class="link-row" type="button" aria-pressed="false" data-skill="office">
             <div class="row-main">
               <span class="row-title" data-i18n="sk6Title">Microsoft Word &amp; Excel</span>
               <span class="row-meta" data-i18n="sk6Meta">Proposals, Tracking &amp; Budgets</span>
@@ -209,27 +201,27 @@
             <span class="row-chev">›</span>
           </button>
 
-          <button class="link-row" type="button" data-skill="ai">
+          <button class="link-row" type="button" aria-pressed="false" data-skill="ai">
             <div class="row-main">
               <span class="row-title" data-i18n="sk5Title">AI Tools &amp; Workflows</span>
-              <span class="row-meta" data-i18n="sk5Meta">Faster Content, Ads &amp; Support</span>
+              <span class="row-meta" data-i18n="sk5Meta">Ad Copy, Voiceovers &amp; Reply Speed</span>
             </div>
             <span class="row-chev">›</span>
           </button>
         </div>
 
-        <div class="detail-drawer" id="skillDetail">
+        <div class="detail-drawer" id="skillDetail" aria-live="polite">
           <div class="drawer-head">
             <span class="drawer-badge" id="drawerBadge">Growth &amp; Operations</span>
             <h3 id="drawerTitle">Marketing Manager &amp; Page Manager</h3>
           </div>
           <p class="drawer-desc" id="drawerDesc">
-            I run social pages from scratch—planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.
+            I run social pages from scratch: planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.
           </p>
           <ul class="drawer-list" id="drawerList">
-            <li>Set up and optimize Facebook, Instagram, and TikTok ad campaigns.</li>
-            <li>Write clear ad copy and test hooks to lower cost per message.</li>
-            <li>Handle customer support directly so leads don't go cold.</li>
+            <li>Set up and manage Facebook, Instagram, and TikTok paid ad campaigns.</li>
+            <li>Write ad copy and test creative hooks to lower cost per message.</li>
+            <li>Handle direct customer support and follow-ups so inquiries turn into sales.</li>
           </ul>
           <div class="drawer-tags" id="drawerTags">
             <span>Paid Ads</span><span>Page Growth</span><span>Customer Support</span>
@@ -247,51 +239,46 @@
     </div>
 
     <!-- CARD 4: Expandable Capabilities & China Logistics -->
-    <section id="card-logistics" class="card-wrap border-amber shimmer tilt-card">
+    <section id="card-logistics" class="card-wrap border-amber">
       <div class="card-inner">
         <div class="card-head">
-          <div class="icon-circle amber-circle">
-            <div class="badge-pulse amber-pulse"></div>
-            <span>⇄</span>
-          </div>
           <span class="kicker-pill amber" data-i18n="capKicker">Operations</span>
-          <h2 data-i18n="capTitle">How I <span class="grad-amber">Deliver</span></h2>
-          <p class="sub-copy" data-i18n="capSub">Tap any item below to expand details.</p>
+          <h2 data-i18n="capTitle">Workflow &amp; <span class="grad-amber">Execution</span></h2>
         </div>
 
         <div class="accordion-list">
-          <button class="accordion-item is-open" type="button" aria-expanded="true">
-            <div class="acc-head">
+          <div class="accordion-item is-open">
+            <button class="acc-head" type="button" aria-expanded="true">
               <strong data-i18n="acc1Title">China → Kurdistan Logistics</strong>
               <span class="acc-plus">−</span>
-            </div>
+            </button>
             <div class="acc-body" data-i18n="acc1Body">
-              Sourcing products in China, coordinating suppliers, managing freight routes, and tracking deliveries all the way to the Kurdistan Region.
+              Supplier verification and factory pricing → freight consolidation and route tracking → customs clearance and final delivery in Erbil.
             </div>
-          </button>
+          </div>
 
-          <button class="accordion-item" type="button" aria-expanded="false">
-            <div class="acc-head">
+          <div class="accordion-item">
+            <button class="acc-head" type="button" aria-expanded="false">
               <strong data-i18n="acc2Title">Social Pages &amp; Paid Advertising</strong>
               <span class="acc-plus">+</span>
-            </div>
+            </button>
             <div class="acc-body" data-i18n="acc2Body">
-              Building ad creatives, launching targeted campaigns, managing daily page content, and optimizing conversion from comments and DMs.
+              Creative hook scripting and reel editing → Meta &amp; TikTok campaign targeting → daily comment and DM follow-up until booking.
             </div>
-          </button>
+          </div>
 
-          <button class="accordion-item" type="button" aria-expanded="false">
-            <div class="acc-head">
+          <div class="accordion-item">
+            <button class="acc-head" type="button" aria-expanded="false">
               <strong data-i18n="acc3Title">Tourism &amp; Customer Support</strong>
               <span class="acc-plus">+</span>
-            </div>
+            </button>
             <div class="acc-body" data-i18n="acc3Body">
-              Planning itineraries, managing traveler bookings, and providing responsive customer support before, during, and after every trip.
+              Itinerary quoting and hotel/flight coordination → booking confirmation → direct WhatsApp support before, during, and after the trip.
             </div>
-          </button>
+          </div>
         </div>
 
-        <div class="card-foot" data-i18n="foot4">End-to-End Execution</div>
+        <div class="card-foot" data-i18n="foot4">China Sourcing · Paid Ads · Direct Travel Ops</div>
       </div>
     </section>
 
@@ -302,11 +289,11 @@
     </div>
 
     <!-- CARD 5: Languages, Direct Contact & Print PDF Section -->
-    <section id="card-contact" class="card-wrap border-cyan shimmer tilt-card">
+    <section id="card-contact" class="card-wrap border-cyan">
       <div class="card-inner">
         <div class="card-head">
           <span class="kicker-pill cyan" data-i18n="contactKicker">Languages &amp; Connect</span>
-          <h2 data-i18n="contactTitle">Let's <span class="grad-cyan">Work Together</span></h2>
+          <h2 data-i18n="contactTitle">Direct Contact <span class="grad-cyan">&amp; PDF</span></h2>
         </div>
 
         <div class="lang-grid">
@@ -320,7 +307,7 @@
           </div>
           <div class="lang-box">
             <strong data-i18n="langAr">Iraqi Arabic</strong>
-            <span>50%</span>
+            <span data-i18n="langConv">Conversational</span>
           </div>
         </div>
 
@@ -338,7 +325,7 @@
         <div class="pdf-section no-print">
           <div class="pdf-info">
             <strong data-i18n="pdfTitle">Print / Save CV as PDF</strong>
-            <span data-i18n="pdfSub">Export a clean, formatted PDF copy of this CV directly from your browser.</span>
+            <span data-i18n="pdfSub">Saves an A4 print-ready version directly from your browser.</span>
           </div>
           <button id="printCardBtn" class="cta-btn cta-cyan" type="button" data-i18n="pdfBtn">Print / Save PDF File</button>
         </div>
@@ -352,6 +339,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

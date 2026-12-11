@@ -1,5 +1,7 @@
 const htmlEl = document.documentElement;
-const langToggle = document.getElementById("langToggle");
+const stageEl = document.querySelector(".stage");
+const avatarRing = document.querySelector(".avatar-ring");
+const langButtons = document.querySelectorAll(".lang-btn[data-lang]");
 const erbilClock = document.getElementById("erbilClock");
 const scrollProgress = document.getElementById("scrollProgress");
 
@@ -25,34 +27,12 @@ function updateClock() {
     minute: "2-digit",
     hour12: true
   }).format(now);
-  const isKu = htmlEl.lang === "ckb";
-  erbilClock.textContent = isKu ? `هەولێر · ${formatted}` : `Erbil · ${formatted}`;
+  const lang = htmlEl.lang;
+  const city = lang === "ckb" ? "هەولێر" : lang === "ar" ? "أربيل" : "Erbil";
+  erbilClock.innerHTML = `${city} · <span dir="ltr">${formatted}</span>`;
 }
 updateClock();
 setInterval(updateClock, 30000);
-
-// Cursor ambient spotlight
-const cursorGlow = document.getElementById("cursorGlow");
-window.addEventListener("pointermove", (e) => {
-  if (!cursorGlow) return;
-  cursorGlow.style.left = `${e.clientX}px`;
-  cursorGlow.style.top = `${e.clientY}px`;
-});
-
-// Subtle 3D tilt on desktop cards
-if (window.matchMedia("(pointer: fine)").matches) {
-  document.querySelectorAll(".tilt-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 2.5).toFixed(2)}deg) rotateY(${(x * 2.5).toFixed(2)}deg) scale(1.012)`;
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
 
 // Print / Save PDF buttons
 function triggerPrint() {
@@ -67,8 +47,12 @@ const tierBoxes = document.querySelectorAll(".tier-box[data-tags]");
 filterTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     const filter = tab.getAttribute("data-filter") || "all";
-    filterTabs.forEach((t) => t.classList.remove("active"));
+    filterTabs.forEach((t) => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
     tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
     tierBoxes.forEach((box) => {
       const tags = (box.getAttribute("data-tags") || "").split(" ");
       box.classList.toggle("is-hidden", filter !== "all" && !tags.includes(filter));
@@ -82,10 +66,10 @@ const skillDetails = {
     marketing: {
       badge: "Growth & Operations",
       title: "Marketing Manager & Page Manager",
-      desc: "I run social pages from scratch—planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.",
+      desc: "I run social pages from scratch: planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.",
       bullets: [
         "Set up and manage Facebook, Instagram, and TikTok paid ad campaigns.",
-        "Write clear ad copy and test creative hooks to lower cost per message.",
+        "Write ad copy and test creative hooks to lower cost per message.",
         "Handle direct customer support and follow-ups so inquiries turn into sales."
       ],
       tags: ["Paid Ads", "Page Growth", "Customer Support"]
@@ -93,64 +77,63 @@ const skillDetails = {
     ae: {
       badge: "Motion Design",
       title: "Adobe After Effects",
-      desc: "I build eye-catching motion graphics and animated ads that stop people from scrolling.",
+      desc: "Motion graphics and animated ads built for social feeds and paid campaigns.",
       bullets: [
-        "Kinetic typography and clean animated captions in English, Kurdish, and Arabic.",
-        "Logo reveals, UI/app promo animations, and smooth 3D camera transitions.",
-        "Visual effects, glow, motion blur, and clean compositing for commercial reels."
+        "Kinetic typography and animated captions in English, Kurdish, and Arabic.",
+        "Logo reveals, UI promo animations, and 3D camera transitions.",
+        "Visual effects, glow, motion blur, and compositing for commercial reels."
       ],
       tags: ["Motion Graphics", "Kinetic Type", "Ad Hooks"]
     },
     pr: {
       badge: "Video Editing",
       title: "Adobe Premiere Pro",
-      desc: "Fast, clean video editing built for social reels, travel promos, and commercial ads.",
+      desc: "Video editing built for social reels, travel promos, and commercial ads.",
       bullets: [
-        "Tight pacing, beat-synced cuts, and storytelling for 9:16 vertical and 16:9 videos.",
+        "Beat-synced cuts and storytelling for 9:16 vertical and 16:9 videos.",
         "Voiceover cleanup, SFX layering, and balanced music mixing.",
-        "Color correction, LUT grading, and sharp export settings for Instagram & TikTok."
+        "Color correction, LUT grading, and export presets for Instagram & TikTok."
       ],
       tags: ["Reels & Shorts", "Color & Audio", "Commercial Cuts"]
     },
     ps: {
       badge: "Graphic Design",
       title: "Adobe Photoshop",
-      desc: "Designing clean visuals, ad posters, and social media graphics that match the brand.",
+      desc: "Social visuals, promotional posters, and brand graphics built for mobile feeds.",
       bullets: [
         "High-contrast promotional flyers, travel packages, and carousel posts.",
         "Photo retouching, background cutouts, lighting fixes, and compositing.",
-        "Thumbnails and cover frames built to get clicks on mobile feeds."
+        "Thumbnails and cover frames designed for mobile click-through."
       ],
       tags: ["Ad Posters", "Retouching", "Thumbnails"]
     },
     office: {
       badge: "Office & Operations",
       title: "Microsoft Word & Excel",
-      desc: "Organizing daily business numbers, client documents, and shipment records cleanly.",
+      desc: "Daily business numbers, client documents, and shipment records kept structured.",
       bullets: [
         "Microsoft Excel: booking trackers, ad spend & profit sheets, and China-to-Kurdistan shipment tables.",
-        "Microsoft Word: formatted travel itineraries, client proposals, invoices, and business letters.",
-        "Clear, structured reporting for day-to-day tourism and logistics operations."
+        "Microsoft Word: formatted travel itineraries, client proposals, invoices, and business letters."
       ],
       tags: ["Excel Sheets", "Word Docs", "Tracking & Budgets"]
     },
     ai: {
       badge: "Practical Tooling",
       title: "AI Tools & Workflows",
-      desc: "Using modern AI tools every day to work faster across ads, video production, and support.",
+      desc: "Daily use for Kurdish, Arabic, and English ad copy variants, voiceover drafts, visual concepts, and faster DM reply templates.",
       bullets: [
-        "Speeding up ad scriptwriting, campaign ideas, and multilingual copy.",
-        "Generating voiceovers, visual concepts, and quick edits for social content.",
-        "Automating repetitive tasks so more time goes to clients and strategy."
+        "Drafting multilingual ad scripts and testing campaign angles.",
+        "Preparing voiceover drafts and visual concepts for commercial reels.",
+        "Structuring quick-reply templates so client inquiries get answered fast."
       ],
-      tags: ["Ad Concepts", "Content Speed", "Automation"]
+      tags: ["Ad Copy", "Voiceover Drafts", "Reply Speed"]
     }
   },
   ckb: {
     marketing: {
       badge: "گەشەپێدان و بەڕێوەبردن",
       title: "بەڕێوەبەری بازاڕکردن و بەڕێوەبەری پەیج",
-      desc: "پەیجەکان لە سفرەوە بەڕێوەدەبەم—پلاندانانی ناوەڕۆک، ڕیکلامی پارەدراو و وەڵامدانەوەی نامەکان تا دەبنە حجز.",
+      desc: "پەیجەکان لە سفرەوە بەڕێوەدەبەم: پلاندانانی ناوەڕۆک، ڕیکلامی پارەدراو و وەڵامدانەوەی نامەکان تا دەبنە حجز.",
       bullets: [
         "دروستکردن و بەڕێوەبردنی کەمپینی ڕیکلامی پارەدراو لە فەیسبووک، ئینستاگرام و تیکتۆک.",
         "نووسینی تێکستی ڕیکلام و تاقیکردنەوەی بیرۆکەی جیاواز بۆ کەمکردنەوەی تێچووی هەر نامەیەک.",
@@ -161,7 +144,7 @@ const skillDetails = {
     ae: {
       badge: "مۆشن دیزاین",
       title: "ئەدۆبی ئافتەر ئیفێکتس (After Effects)",
-      desc: "دروستکردنی مۆشن گرافیک و ڕیکلامی جوڵاوی سەرنجڕاکێش کە بینەر ڕادەگرێت.",
+      desc: "مۆشن گرافیک و ڕیکلامی جوڵاو بۆ سۆشیال میدیا و کەمپینی ڕیکلامی.",
       bullets: [
         "تایتڵی جوڵاو و ژێرنووسی ڕێک بە زمانی کوردی، عەرەبی و ئینگلیزی.",
         "ئەنیمەیشنی لۆگۆ، ڕیکلامی ئەپ و جوڵەی کامێرای ٣D.",
@@ -172,7 +155,7 @@ const skillDetails = {
     pr: {
       badge: "مۆنتاژی ڤیدیۆ",
       title: "ئەدۆبی پریمیەر پرۆ (Premiere Pro)",
-      desc: "مۆنتاژی خێرا و پاک بۆ ڕیڵز، ڤیدیۆی گەشتیاری و ڕیکلامە بازرگانییەکان.",
+      desc: "مۆنتاژی ڤیدیۆ بۆ ڕیڵز، ڤیدیۆی گەشتیاری و ڕیکلامە بازرگانییەکان.",
       bullets: [
         "ڕێکخستنی خێرایی بڕین و گونجاندن لەگەڵ ڕیتمی میوزیک بۆ ڤیدیۆی 9:16 و 16:9.",
         "پاککردنەوەی دەنگ، دانانی ساوند ئیفێکت و میکسکردنی میوزیک.",
@@ -183,7 +166,7 @@ const skillDetails = {
     ps: {
       badge: "دیزاینی گرافیک",
       title: "ئەدۆبی فۆتۆشۆپ (Photoshop)",
-      desc: "دیزاینکردنی وێنەی ڕیکلام، پۆستەر و گرافیکی سۆشیال میدیا بە ستایلێکی پرۆفیشناڵ.",
+      desc: "دیزاینی وێنەی ڕیکلام، پۆستەر و گرافیکی سۆشیال میدیا بۆ فیدی مۆبایل.",
       bullets: [
         "پۆستەری ڕیکلام، پاکێجی گەشتیاری و پۆستی کارۆسێڵ بۆ سۆشیال میدیا.",
         "دەستکاریکردنی وێنە، لابردنی باکگراوند و ڕێکخستنی ڕووناکی.",
@@ -197,21 +180,87 @@ const skillDetails = {
       desc: "ڕێکخستنی حیساباتی ڕۆژانە، بەڵگەنامەی کڕیاران و تۆمارەکانی گواستنەوە.",
       bullets: [
         "Excel: خشتەی حجزەکان، بودجەی ڕیکلام و قازانج، و لیستی بارەکانی چین بۆ کوردستان.",
-        "Word: ئامادەکردنی بەرنامەی گەشت، ئۆفەرەکان، پسوڵە و نووسراوی فەرمی.",
-        "ڕێکخستنی داتا و ڕاپۆرتی ڕۆژانە بۆ کارەکانی گەشتیاری و لۆجستیک."
+        "Word: ئامادەکردنی بەرنامەی گەشت، ئۆفەرەکان، پسوڵە و نووسراوی فەرمی."
       ],
       tags: ["ئێکسڵ", "وۆرد", "بودجە و حیسابات"]
     },
     ai: {
-      badge: "ئامرازە مۆدێرنەکان",
+      badge: "ئامرازی پراکتیکی",
       title: "زیرەکی دەستکرد (AI)",
-      desc: "بەکارهێنانی ئامرازەکانی AI ڕۆژانە بۆ خێراکردنی کاری ڕیکلام، ناوەڕۆک و وەڵامدانەوە.",
+      desc: "بەکارهێنانی ڕۆژانە بۆ نووسینی تێکستی ڕیکلام بە کوردی، عەرەبی و ئینگلیزی، دەنگ و خێراکردنی وەڵامدانەوە.",
       bullets: [
-        "خێراکردنی نووسینی سکریپتی ڕیکلام و بیرۆکەی کەمپینەکان.",
-        "دروستکردنی دەنگ، بیرۆکەی وێنە و یارمەتیدان لە بەرهەمهێنانی ناوەڕۆک.",
-        "ڕێکخستنی کارە دووبارەکان بۆ ئەوەی کاتی زیاتر بۆ کڕیارەکان بمێنێتەوە."
+        "ئامادەکردنی سکریپتی ڕیکلام و بیرۆکەی کەمپین بە سێ زمان.",
+        "ئامادەکردنی دەنگ و بیرۆکەی وێنە بۆ ڕیڵزی بازرگانی.",
+        "ڕێکخستنی قاڵبی وەڵامدانەوەی خێرا بۆ نامەی کڕیارەکان."
       ],
-      tags: ["بیرۆکەی ڕیکلام", "خێراکردنی کار", "زیرەکی دەستکرد"]
+      tags: ["تێکستی ڕیکلام", "دەنگ و بیرۆکە", "وەڵامدانەوەی خێرا"]
+    }
+  },
+  ar: {
+    marketing: {
+      badge: "النمو والعمليات",
+      title: "مدير تسويق ومدير صفحات",
+      desc: "أدير صفحات التواصل الاجتماعي من الصفر: تخطيط المحتوى، إطلاق الإعلانات الممولة، والرد على كل رسالة وتعليق حتى تتحول إلى حجز.",
+      bullets: [
+        "إعداد وإدارة حملات الإعلانات الممولة على فيسبوك وإنستغرام وتيك توك.",
+        "كتابة نصوص إعلانية واضحة واختبار أفكار إبداعية لتقليل تكلفة الرسالة.",
+        "تقديم دعم مباشر للعملاء والمتابعة المستمرة لتحويل الاستفسارات إلى مبيعات."
+      ],
+      tags: ["إعلانات ممولة", "نمو الصفحات", "دعم العملاء"]
+    },
+    ae: {
+      badge: "موشن جرافيك",
+      title: "أدوبي أفتر إفكتس (After Effects)",
+      desc: "تصميم موشن جرافيك وإعلانات متحركة مخصصة لمنصات التواصل والحملات المدفوعة.",
+      bullets: [
+        "تحريك النصوص والترجمة الاحترافية بالعربية والكردية والإنجليزية.",
+        "تحريك الشعارات، إعلانات التطبيقات، وانتقالات الكاميرا ثلاثية الأبعاد.",
+        "مؤثرات بصرية وإضاءة وضبابية حركة للريلز التجاري."
+      ],
+      tags: ["موشن جرافيك", "نصوص متحركة", "إعلانات"]
+    },
+    pr: {
+      badge: "مونتاج الفيديو",
+      title: "أدوبي بريمير برو (Premiere Pro)",
+      desc: "مونتاج فيديو سريع ودقيق للريلز، الفيديوهات السياحية، والإعلانات التجارية.",
+      bullets: [
+        "تقطيع متزامن مع الإيقاع وسرد بصري لمقاسات 9:16 العمودية و16:9.",
+        "تنقية التعليق الصوتي، إضافة المؤثرات الصوتية، وموازنة الموسيقى.",
+        "تصحيح الألوان وتصدير بجودة عالية لإنستغرام وتيك توك."
+      ],
+      tags: ["ريلز وشورتس", "ألوان وصوت", "مونتاج تجاري"]
+    },
+    ps: {
+      badge: "تصميم جرافيك",
+      title: "أدوبي فوتوشوب (Photoshop)",
+      desc: "تصميم بوسترات إعلانية ومواد بصرية لصفحات التواصل الاجتماعي.",
+      bullets: [
+        "تصميم منشورات العروض السياحية والكاروسيل والبوسترات عالية التباين.",
+        "تعديل الصور، تفريغ الخلفيات، ومعالجة الإضاءة والدمج البصري.",
+        "تصميم صور مصغرة وأغلفة تجذب الانتباه على شاشات الهواتف."
+      ],
+      tags: ["بوسترات إعلانية", "معالجة صور", "تصميم صفحات"]
+    },
+    office: {
+      badge: "الأوفيس والعمليات",
+      title: "مايكروسوفت وورد وإكسل (Word & Excel)",
+      desc: "تنظيم الحسابات اليومية، مستندات العملاء، وجداول تتبع الشحنات بدقة.",
+      bullets: [
+        "Excel: جداول الحجوزات، ميزانيات الإعلانات والأرباح، ومتابعة شحنات الصين إلى كردستان.",
+        "Word: إعداد برامج الرحلات، عروض الأسعار، الفواتير، والمراسلات الرسمية."
+      ],
+      tags: ["جداول إكسل", "مستندات وورد", "تتبع وميزانيات"]
+    },
+    ai: {
+      badge: "أدوات عملية",
+      title: "أدوات وسير عمل الذكاء الاصطناعي",
+      desc: "استخدام يومي لصياغة نصوص الإعلانات بالعربية والكردية والإنجليزية، مسودات التعليق الصوتي، الأفكار البصرية، وتسريع الرد على العملاء.",
+      bullets: [
+        "صياغة نصوص إعلانية متعددة اللغات واختبار زوايا الحملة.",
+        "إعداد مسودات التعليق الصوتي والأفكار البصرية للريلز التجاري.",
+        "بناء قوالب ردود سريعة للإجابة على استفسارات العملاء دون تأخير."
+      ],
+      tags: ["نصوص إعلانية", "أفكار وصوت", "سرعة الرد"]
     }
   }
 };
@@ -226,7 +275,7 @@ const drawerList = document.getElementById("drawerList");
 const drawerTags = document.getElementById("drawerTags");
 
 function updateSkillDrawer() {
-  const langKey = htmlEl.lang === "ckb" ? "ckb" : "en";
+  const langKey = skillDetails[htmlEl.lang] ? htmlEl.lang : "en";
   const item = skillDetails[langKey][activeSkillKey];
   if (!item) return;
 
@@ -245,102 +294,106 @@ function updateSkillDrawer() {
 
 skillRows.forEach((row) => {
   row.addEventListener("click", () => {
-    skillRows.forEach((r) => r.classList.remove("active"));
+    skillRows.forEach((r) => {
+      r.classList.remove("active");
+      r.setAttribute("aria-pressed", "false");
+    });
     row.classList.add("active");
+    row.setAttribute("aria-pressed", "true");
     activeSkillKey = row.getAttribute("data-skill") || "marketing";
     updateSkillDrawer();
   });
 });
 
 // Expandable Accordions
-document.querySelectorAll(".accordion-item").forEach((item) => {
-  item.addEventListener("click", () => {
+document.querySelectorAll(".accordion-item .acc-head").forEach((head) => {
+  head.addEventListener("click", () => {
+    const item = head.closest(".accordion-item");
+    if (!item) return;
     const isOpen = item.classList.toggle("is-open");
-    item.setAttribute("aria-expanded", String(isOpen));
-    const icon = item.querySelector(".acc-plus");
+    head.setAttribute("aria-expanded", String(isOpen));
+    const icon = head.querySelector(".acc-plus");
     if (icon) icon.textContent = isOpen ? "−" : "+";
   });
 });
 
-// Formal Sorani Kurdish (ckb) <-> English Translator
+// Trilingual Translator: English (en), Sorani Kurdish (ckb), Standard Arabic (ar)
 const translations = {
   en: {
     printBtn: "Print PDF",
     locationPill: "Erbil, Iraq",
     heroName: 'Anas Heewa <span class="grad-cyan">Mahmoud</span>',
-    heroLead: 'Entrepreneur · Founder of <strong class="gold-text">Gala Tourism</strong><br />Marketing Manager · Page Manager · Customer Support',
-    heroBio: "Working in tourism since 2023 and running Gala Tourism independently in Erbil—handling page marketing, paid ad campaigns, motion graphics, trip operations, and customer support, alongside cross-border logistics from China to the Kurdistan Region.",
+    heroLead: 'Founder of <strong class="gold-text">Gala Tourism</strong><br />Marketing &amp; Page Manager · Customer Support',
+    heroBio: "In Erbil's tourism sector since 2023. I run Gala Tourism end to end: Meta &amp; TikTok ad campaigns, motion reels, trip bookings, and direct client support, alongside commercial freight sourcing from China to the Kurdistan Region.",
     callBtn: "Call +964 751 781 9424",
     whatsappBtn: "WhatsApp",
-    emailBtn: "Email Me",
-    foot1: "Anas Heewa Mahmoud — Erbil, Kurdistan Region",
-    cue1: "Experience & Ventures",
+    emailBtn: "Email",
+    foot1: "Kurdish · English · Arabic · Direct Calls &amp; WhatsApp",
+    cue1: "Experience &amp; Ventures",
     expKicker: "Track Record",
     expTitle: 'Work &amp; <span class="grad-gold">Experience</span>',
-    expSub: "Filter by area to explore my roles in tourism, marketing, and logistics.",
     tabAll: "All",
     tabTourism: "Tourism",
     tabMarketing: "Marketing",
     tabLogistics: "Logistics",
-    galaDate: "2026 — Present",
+    galaDate: "2026 – Present",
     galaTitle: "Gala Tourism",
     galaRole: "Founder · Erbil, Iraq",
-    galaDesc: "Running my own tourism business independently—acting as Marketing Manager, Page Manager, and Customer Support while managing bookings, trip planning, and paid ad campaigns.",
-    galaB1: "Manage social media pages, ad budgets, and creative reels end to end.",
+    galaDesc: "Independent travel agency in Erbil: I run Meta and TikTok ad campaigns, shoot and edit promo reels, quote itineraries, and handle traveler bookings and support directly.",
+    galaB1: "Manage social media pages, ad budgets, and creative reels from concept to launch.",
     galaB2: "Handle direct traveler inquiries, trip coordination, and after-sales support.",
     tagMM: "Marketing Manager",
     tagPM: "Page Manager",
     tagCS: "Customer Support",
-    tourismTitle: "Tourism, Page Marketing & Ads",
-    tourismDate: "2023 — Present",
-    tourismDesc: "Three+ years in tourism operations, social page growth, paid advertising, and direct customer support—converting social inquiries into confirmed bookings.",
+    tourismTitle: "Tourism, Page Marketing &amp; Ads",
+    tourismDate: "2023 – Present",
+    tourismDesc: "Over three years in tourism operations, social page growth, paid advertising, and direct customer support, turning social inquiries into confirmed bookings.",
     tourismB1: "Produced promotional video edits and motion graphics for active brand pages.",
-    tourismB2: "Managed client communication and booking pipelines across the Kurdistan Region.",
+    tourismB2: "Managed client communication and trip bookings across the Kurdistan Region.",
     logTitle: "Cross-Border Logistics",
     logDate: "China → Kurdistan",
-    logDesc: "Coordinated supplier communication, product sourcing, and freight shipping to import commercial goods from China into the Kurdistan Region.",
-    logB1: "Tracked shipments, delivery schedules, and fulfillment from factory to arrival.",
+    logDesc: "Sourced commercial goods in China, coordinated factory and supplier orders with freight forwarders, and tracked cargo through customs to Kurdistan delivery.",
+    logB1: "Tracked shipments, delivery schedules, and customs arrival from factory to Erbil.",
     foot2: "Gala Tourism · Tourism since 2023 · Logistics",
-    cue2: "Skills & Creative Stack",
-    skillsKicker: "Creative & Tech",
+    cue2: "Skills &amp; Creative Stack",
+    skillsKicker: "Creative &amp; Tech",
     skillsTitle: 'Skills &amp; <span class="grad-violet">Craft</span>',
-    skillsSub: "Tap any skill row to inspect how I use it in real work.",
-    sk1Title: "Marketing Manager & Page Manager",
+    sk1Title: "Marketing Manager &amp; Page Manager",
     sk1Meta: "Paid Ads · Page Growth · Customer Support",
     sk2Title: "Adobe After Effects",
-    sk2Meta: "Motion Graphics & Animated Ads",
+    sk2Meta: "Motion Graphics &amp; Animated Ads",
     sk3Title: "Adobe Premiere Pro",
-    sk3Meta: "Video Editing & Commercial Reels",
+    sk3Meta: "Video Editing &amp; Commercial Reels",
     sk4Title: "Adobe Photoshop",
-    sk4Meta: "Social Visuals & Brand Graphics",
-    sk6Title: "Microsoft Word & Excel",
-    sk6Meta: "Proposals, Tracking & Budgets",
-    sk5Title: "AI Tools & Workflows",
-    sk5Meta: "Faster Content, Ads & Support",
+    sk4Meta: "Social Visuals &amp; Brand Graphics",
+    sk6Title: "Microsoft Word &amp; Excel",
+    sk6Meta: "Proposals, Tracking &amp; Budgets",
+    sk5Title: "AI Tools &amp; Workflows",
+    sk5Meta: "Ad Copy, Voiceovers &amp; Reply Speed",
     foot3: "Adobe Creative Cloud · Microsoft Office · Paid Ads",
-    cue3: "Capabilities & Logistics",
+    cue3: "Capabilities &amp; Logistics",
     capKicker: "Operations",
-    capTitle: 'How I <span class="grad-amber">Deliver</span>',
-    capSub: "Tap any item below to expand details.",
+    capTitle: 'Workflow &amp; <span class="grad-amber">Execution</span>',
     acc1Title: "China → Kurdistan Logistics",
-    acc1Body: "Sourcing products in China, coordinating suppliers, managing freight routes, and tracking deliveries all the way to the Kurdistan Region.",
-    acc2Title: "Social Pages & Paid Advertising",
-    acc2Body: "Building ad creatives, launching targeted campaigns, managing daily page content, and optimizing conversion from comments and DMs.",
-    acc3Title: "Tourism & Customer Support",
-    acc3Body: "Planning itineraries, managing traveler bookings, and providing responsive customer support before, during, and after every trip.",
-    foot4: "End-to-End Execution",
-    cue4: "Languages, Contact & PDF",
-    contactKicker: "Languages & Connect",
-    contactTitle: 'Let\'s <span class="grad-cyan">Work Together</span>',
+    acc1Body: "Supplier verification and factory pricing → freight consolidation and route tracking → customs clearance and final delivery in Erbil.",
+    acc2Title: "Social Pages &amp; Paid Advertising",
+    acc2Body: "Creative hook scripting and reel editing → Meta &amp; TikTok campaign targeting → daily comment and DM follow-up until booking.",
+    acc3Title: "Tourism &amp; Customer Support",
+    acc3Body: "Itinerary quoting and hotel/flight coordination → booking confirmation → direct WhatsApp support before, during, and after the trip.",
+    foot4: "China Sourcing · Paid Ads · Direct Travel Ops",
+    cue4: "Languages, Contact &amp; PDF",
+    contactKicker: "Languages &amp; Connect",
+    contactTitle: 'Direct Contact <span class="grad-cyan">&amp; PDF</span>',
     langEn: "English",
     langKu: "Kurdish",
     langAr: "Iraqi Arabic",
     langFluent: "Fluent",
     langFluent2: "Fluent",
+    langConv: "Conversational",
     phoneLabel: "Phone",
     emailLabel: "Email",
     pdfTitle: "Print / Save CV as PDF",
-    pdfSub: "Export a clean, formatted PDF copy of this CV directly from your browser.",
+    pdfSub: "Saves an A4 print-ready version directly from your browser.",
     pdfBtn: "Print / Save PDF File",
     waCta: "Message on WhatsApp",
     foot5: "Anas Heewa Mahmoud · Erbil, Iraq"
@@ -349,43 +402,41 @@ const translations = {
     printBtn: "چاپکردنی PDF",
     locationPill: "هەولێر، عێراق",
     heroName: 'ئەنەس هیوا <span class="grad-cyan">مەحمود</span>',
-    heroLead: 'کارساز · دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong><br />بەڕێوەبەری بازاڕکردن · بەڕێوەبەری پەیج · پاڵپشتی کڕیاران',
-    heroBio: "لە ساڵی ٢٠٢٣ەوە لە بواری گەشتیاریدا کاردەکەم و ئێستا لە هەولێر بە شێوەیەکی سەربەخۆ گەلا تووریزم بەڕێوەدەبەم—بەرپرسیارم لە بازاڕکردنی پەیجەکان، ڕیکلامی پارەدراو، مۆشن گرافیک، ڕێکخستنی گەشتەکان و پاڵپشتی کڕیاران، هاوشانی ئەزموونی لۆجستیک و هێنانی کاڵا لە چینەوە بۆ هەرێمی کوردستان.",
-    callBtn: "پەیوەندی: 9424 781 751 964+",
+    heroLead: 'دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong><br />بەڕێوەبەری بازاڕکردن و پەیج · پاڵپشتی کڕیاران',
+    heroBio: "لە ساڵی ٢٠٢٣ەوە لە کەرتی گەشتیاریی هەولێر کاردەکەم. گەلا تووریزم بە شێوەیەکی سەربەخۆ بەڕێوەدەبەم: کەمپینی ڕیکلامی فەیسبووک و تیکتۆک، مۆشن گرافیک، ڕێکخستنی گەشت و وەڵامدانەوەی ڕاستەوخۆی گەشتیاران، لەگەڵ هاوردەکردنی کاڵا لە چینەوە بۆ هەرێمی کوردستان.",
+    callBtn: 'پەیوەندی: <span dir="ltr">+964 751 781 9424</span>',
     whatsappBtn: "واتساپ",
     emailBtn: "ئیمەیڵ",
-    foot1: "ئەنەس هیوا مەحمود — هەولێر، هەرێمی کوردستان",
+    foot1: "کوردی · ئینگلیزی · عەرەبی · ئامادەم بۆ پەیوەندی و واتساپ",
     cue1: "ئەزموون و کارەکان",
     expKicker: "ئەزموونی کار",
     expTitle: 'کار و <span class="grad-gold">ئەزموون</span>',
-    expSub: "بەپێی بوار فلتەر بکە بۆ بینینی ڕۆڵەکانم لە گەشتیاری، بازاڕکردن و لۆجستیک.",
     tabAll: "هەمووی",
     tabTourism: "گەشتیاری",
     tabMarketing: "بازاڕکردن",
     tabLogistics: "لۆجستیک",
-    galaDate: "٢٠٢٦ — ئێستا",
+    galaDate: "٢٠٢٦ – ئێستا",
     galaTitle: "گەلا تووریزم (Gala Tourism)",
     galaRole: "دامەزرێنەر · هەولێر، عێراق",
-    galaDesc: "بەڕێوەبردنی کارە گەشتیارییەکەم بە شێوەیەکی سەربەخۆ—کارکردن وەک بەڕێوەبەری بازاڕکردن، بەڕێوەبەری پەیج و پاڵپشتی کڕیاران لەگەڵ ڕێکخستنی گەشت و کەمپینی ڕیکلام.",
-    galaB1: "بەڕێوەبردنی تەواوی پەیجەکانی سۆشیال میدیا، بودجەی ڕیکلام و بەرهەمهێنانی ڤیدیۆی ڕیکلامی.",
-    galaB2: "وەڵامدانەوەی ڕاستەوخۆی گەشتیاران، ڕێکخستنی حجزەکان و پاڵپشتی بەردەوام.",
+    galaDesc: "کۆمپانیای گەشتیاریی سەربەخۆ لە هەولێر: کەمپینی ڕیکلامی مێتا و تیکتۆک بەڕێوەدەبەم، ڕیڵزی ڕیکلامی دروستدەکەم، بەرنامەی گەشت ئامادەدەکەم و ڕاستەوخۆ حجز و پاڵپشتی گەشتیاران دەکەم.",
+    galaB1: "بەڕێوەبردنی پەیجەکانی سۆشیال میدیا، بودجەی ڕیکلام و بەرهەمهێنانی ڤیدیۆی ڕیکلامی.",
+    galaB2: "وەڵامدانەوەی ڕاستەوخۆی گەشتیاران، ڕێکخستنی حجزەکان و پاڵپشتی دوای گەشت.",
     tagMM: "بەڕێوەبەری بازاڕکردن",
     tagPM: "بەڕێوەبەری پەیج",
     tagCS: "پاڵپشتی کڕیاران",
     tourismTitle: "گەشتیاری، بەڕێوەبردنی پەیج و ڕیکلام",
-    tourismDate: "٢٠٢٣ — ئێستا",
-    tourismDesc: "زیاتر لە ٣ ساڵ ئەزموون لە بەڕێوەبردنی گەشتیاری، گەشەپێدانی پەیج، ڕیکلامی پارەدراو و پاڵپشتی کڕیاران بۆ گۆڕینی پەیوەندییەکان بۆ حجز.",
-    tourismB1: "ئامادەکردنی مۆنتاژی ڤیدیۆ و مۆشن گرافیکی پرۆفیشناڵ بۆ پەیجەکان.",
+    tourismDate: "٢٠٢٣ – ئێستا",
+    tourismDesc: "زیاتر لە سێ ساڵ ئەزموون لە گەشتیاری، گەشەپێدانی پەیج، ڕیکلامی پارەدراو و پاڵپشتی کڕیاران بۆ گۆڕینی پەیوەندییەکان بۆ حجزی دڵنیا.",
+    tourismB1: "ئامادەکردنی مۆنتاژی ڤیدیۆ و مۆشن گرافیک بۆ پەیجە چالاکەکان.",
     tourismB2: "بەڕێوەبردنی پەیوەندی کڕیاران و ڕێکخستنی گەشتەکان لە هەرێمی کوردستان.",
     logTitle: "لۆجستیک و هاوردەکردن",
     logDate: "چین ← کوردستان",
-    logDesc: "ڕێکخستنی پەیوەندی لەگەڵ دابینکەران، دۆزینەوەی کاڵا و گواستنەوەی بار لە چینەوە بۆ هەرێمی کوردستان.",
-    logB1: "بەدواداچوونی بارەکان، خشتەی گەیشتن و ڕادەستکردن لە کارگەوە تا گەیشتن.",
+    logDesc: "دۆزینەوەی کاڵای بازرگانی لە چین، هەماهەنگی لەگەڵ کارگە و کۆمپانیاکانی گواستنەوە، و بەدواداچوونی گەیشتنی بار لە گومرگەوە تا هەولێر.",
+    logB1: "بەدواداچوونی بارەکان، خشتەی گەیشتن و ڕادەستکردن لە کارگەوە تا هەولێر.",
     foot2: "گەلا تووریزم · گەشتیاری لە ٢٠٢٣ەوە · لۆجستیک",
     cue2: "لێهاتوویی و ئامرازەکان",
     skillsKicker: "تەکنەلۆژیا و داهێنان",
     skillsTitle: 'لێهاتوویی و <span class="grad-violet">پسپۆڕی</span>',
-    skillsSub: "کلیک لەسەر هەر لێهاتووییەک بکە بۆ بینینی وردەکارییەکان.",
     sk1Title: "بەڕێوەبەری بازاڕکردن و بەڕێوەبەری پەیج",
     sk1Meta: "ڕیکلامی پارەدراو · گەشەی پەیج · پاڵپشتی کڕیاران",
     sk2Title: "ئەدۆبی ئافتەر ئیفێکتس (After Effects)",
@@ -396,59 +447,173 @@ const translations = {
     sk4Meta: "دیزاینی سۆشیال میدیا و گرافیک",
     sk6Title: "مایکرۆسۆفت وۆرد و ئێکسڵ (Word & Excel)",
     sk6Meta: "بەڵگەنامە، خشتە و بودجە",
-    sk5Title: "شارەزایی لە زیرەکی دەستکرد (AI)",
-    sk5Meta: "خێراکردنی ناوەڕۆک، ڕیکلام و پاڵپشتی",
+    sk5Title: "زیرەکی دەستکرد (AI)",
+    sk5Meta: "تێکستی ڕیکلام، دەنگ و خێرایی وەڵامدانەوە",
     foot3: "ئەدۆبی · مایکرۆسۆفت ئۆفیس · ڕیکلامی پارەدراو",
     cue3: "توانا و لۆجستیک",
     capKicker: "بەڕێوەبردن",
-    capTitle: 'چۆن <span class="grad-amber">کاردەکەم</span>',
-    capSub: "کلیک لەسەر هەر بەشێک بکە بۆ بینینی زانیاری زیاتر.",
+    capTitle: 'شێوازی <span class="grad-amber">کارکردن</span>',
     acc1Title: "لۆجستیکی چین ← کوردستان",
-    acc1Body: "دۆزینەوەی کاڵا لە چین، هەماهەنگی لەگەڵ دابینکەران، بەڕێوەبردنی هێڵەکانی گواستنەوە و بەدواداچوونی گەیشتنی بار بۆ هەرێمی کوردستان.",
+    acc1Body: "دڵنیابوون لە دابینکەر و نرخی کارگە ← کۆکردنەوەی بار و بەدواداچوونی ڕێگا ← گومرگ و گەیاندنی کۆتایی بۆ هەولێر.",
     acc2Title: "پەیجی سۆشیال میدیا و ڕیکلامی پارەدراو",
-    acc2Body: "دروستکردنی ناوەڕۆکی ڕیکلام، دەستپێکردنی کەمپینی ئامانجدار، بەڕێوەبردنی ڕۆژانەی پەیج و وەڵامدانەوەی نامەکان.",
+    acc2Body: "ئامادەکردنی سکریپت و مۆنتاژی ڕیڵز ← ئامانجگرتنی کەمپین لە مێتا و تیکتۆک ← بەدواداچوونی ڕۆژانەی کۆمێنت و نامە تا حجز.",
     acc3Title: "گەشتیاری و پاڵپشتی کڕیاران",
-    acc3Body: "پلاندانانی گەشت، بەڕێوەبردنی حجزەکان و دابینکردنی پاڵپشتی خێرا بۆ گەشتیاران پێش گەشت، لە کاتی گەشت و دوای گەشت.",
-    foot4: "جێبەجێکردنی تەواو",
+    acc3Body: "ئامادەکردنی نرخ و هەماهەنگی هوتێل و فڕۆکە ← دڵنیاکردنەوەی حجز ← پاڵپشتی ڕاستەوخۆ لە واتساپ پێش، لە کاتی و دوای گەشت.",
+    foot4: "هاوردەکردن لە چین · ڕیکلامی پارەدراو · گەشتیاری",
     cue4: "زمانەکان، پەیوەندی و PDF",
     contactKicker: "زمانەکان و پەیوەندی",
-    contactTitle: 'با <span class="grad-cyan">پێکەوە کاربکەین</span>',
+    contactTitle: 'پەیوەندی <span class="grad-cyan">و PDF</span>',
     langEn: "ئینگلیزی",
     langKu: "کوردی",
     langAr: "عەرەبی عێراقی",
     langFluent: "تەواو پاراو",
     langFluent2: "تەواو پاراو",
+    langConv: "ئاستی مامناوەند",
     phoneLabel: "ژمارەی مۆبایل",
     emailLabel: "ئیمەیڵ",
     pdfTitle: "چاپکردن / پاشەکەوتکردنی CV وەک PDF",
-    pdfSub: "نوسخەیەکی پاک و ڕێکخراوی PDF ڕاستەوخۆ لە وێبگەڕەکەتەوە دابەزێنە یان چاپی بکە.",
+    pdfSub: "نوسخەیەکی ئامادەی چاپ بە قەبارەی A4 ڕاستەوخۆ لە وێبگەڕەکەتەوە پاشەکەوت دەکات.",
     pdfBtn: "چاپکردن / دابەزاندنی PDF",
     waCta: "نامە بنێرە لە واتساپ",
     foot5: "ئەنەس هیوا مەحمود · هەولێر، عێراق"
+  },
+  ar: {
+    printBtn: "طباعة PDF",
+    locationPill: "أربيل، العراق",
+    heroName: 'أنس هيوا <span class="grad-cyan">محمود</span>',
+    heroLead: 'مؤسس <strong class="gold-text">غالا للسياحة (Gala Tourism)</strong><br />مدير تسويق وصفحات · دعم العملاء',
+    heroBio: "أعمل في قطاع السياحة في أربيل منذ عام 2023. أدير شركة غالا للسياحة بشكل مستقل: حملات إعلانات ميتا وتيك توك، فيديوهات الموشن، تنظيم الرحلات وحجوزاتها، والدعم المباشر للعملاء، إلى جانب استيراد البضائع والشحن التجاري من الصين إلى إقليم كردستان.",
+    callBtn: 'اتصال: <span dir="ltr">+964 751 781 9424</span>',
+    whatsappBtn: "واتساب",
+    emailBtn: "البريد الإلكتروني",
+    foot1: "الكردية · الإنجليزية · العربية · متاح للاتصال المباشر والواتساب",
+    cue1: "الخبرات والمشاريع",
+    expKicker: "السجل المهني",
+    expTitle: 'العمل <span class="grad-gold">والخبرة</span>',
+    tabAll: "الكل",
+    tabTourism: "السياحة",
+    tabMarketing: "التسويق",
+    tabLogistics: "اللوجستيك",
+    galaDate: "2026 – الحاضر",
+    galaTitle: "غالا للسياحة (Gala Tourism)",
+    galaRole: "المؤسس · أربيل، العراق",
+    galaDesc: "شركة سفر وسياحة مستقلة في أربيل: أدير حملات إعلانات ميتا وتيك توك، أصور وأمنتج فيديوهات ترويجية، أعدّ عروض الرحلات، وأتولى حجوزات المسافرين ودعمهم مباشرة.",
+    galaB1: "إدارة صفحات التواصل الاجتماعي، ميزانيات الإعلانات، وإنتاج الريلز الإعلاني من الفكرة إلى النشر.",
+    galaB2: "الرد المباشر على استفسارات المسافرين، تنسيق الرحلات، وخدمة ما بعد البيع.",
+    tagMM: "مدير تسويق",
+    tagPM: "مدير صفحات",
+    tagCS: "دعم العملاء",
+    tourismTitle: "السياحة وإدارة الصفحات والإعلانات",
+    tourismDate: "2023 – الحاضر",
+    tourismDesc: "أكثر من ثلاث سنوات في العمليات السياحية، تنمية صفحات التواصل الاجتماعي، الإعلانات الممولة، والدعم المباشر لتحويل الاستفسارات إلى حجوزات مؤكدة.",
+    tourismB1: "إنتاج مونتاج الفيديو والموشن جرافيك الترويجي للصفحات التجارية النشطة.",
+    tourismB2: "إدارة التواصل مع العملاء وتنسيق حجوزات الرحلات في إقليم كردستان.",
+    logTitle: "اللوجستيك والشحن الدولي",
+    logDate: "الصين ← كردستان",
+    logDesc: "تأمين البضائع التجارية في الصين، تنسيق طلبات المصانع والموردين مع شركات الشحن، ومتابعة الشحنات عبر الجمارك حتى التسليم في إقليم كردستان.",
+    logB1: "متابعة الشحنات، مواعيد التسليم، والتخليص من المصنع حتى الوصول إلى أربيل.",
+    foot2: "غالا للسياحة · السياحة منذ 2023 · اللوجستيك",
+    cue2: "المهارات والأدوات",
+    skillsKicker: "الإبداع والتقنية",
+    skillsTitle: 'المهارات <span class="grad-violet">والاحتراف</span>',
+    sk1Title: "مدير تسويق ومدير صفحات",
+    sk1Meta: "إعلانات ممولة · نمو الصفحات · دعم العملاء",
+    sk2Title: "أدوبي أفتر إفكتس (After Effects)",
+    sk2Meta: "موشن جرافيك وإعلانات متحركة",
+    sk3Title: "أدوبي بريمير برو (Premiere Pro)",
+    sk3Meta: "مونتاج الفيديو والريلز التجاري",
+    sk4Title: "أدوبي فوتوشوب (Photoshop)",
+    sk4Meta: "تصميم السوشيال ميديا والجرافيك",
+    sk6Title: "مايكروسوفت وورد وإكسل (Word & Excel)",
+    sk6Meta: "العروض، التتبع والميزانيات",
+    sk5Title: "أدوات الذكاء الاصطناعي (AI)",
+    sk5Meta: "نصوص الإعلانات، الصوت وسرعة الرد",
+    foot3: "أدوبي كريتيف كلاود · مايكروسوفت أوفيس · الإعلانات الممولة",
+    cue3: "القدرات واللوجستيك",
+    capKicker: "العمليات",
+    capTitle: 'آلية <span class="grad-amber">التنفيذ</span>',
+    acc1Title: "اللوجستيك: الصين ← كردستان",
+    acc1Body: "التحقق من الموردين وأسعار المصانع ← تجميع الشحنات وتتبع المسار ← التخليص الجمركي والتسليم النهائي في أربيل.",
+    acc2Title: "صفحات التواصل والإعلانات الممولة",
+    acc2Body: "كتابة الخطاف الإعلاني ومونتاج الريلز ← استهداف حملات ميتا وتيك توك ← المتابعة اليومية للتعليقات والرسائل حتى إتمام الحجز.",
+    acc3Title: "السياحة ودعم العملاء",
+    acc3Body: "تسعير برامج الرحلات وتنسيق الفنادق والطيران ← تأكيد الحجز ← دعم مباشر عبر واتساب قبل الرحلة وأثناءها وبعدها.",
+    foot4: "الاستيراد من الصين · الإعلانات الممولة · عمليات السياحة",
+    cue4: "اللغات، التواصل و PDF",
+    contactKicker: "اللغات والتواصل",
+    contactTitle: 'التواصل المباشر <span class="grad-cyan">و PDF</span>',
+    langEn: "الإنجليزية",
+    langKu: "الكردية",
+    langAr: "العربية العراقية",
+    langFluent: "طلاقة تامة",
+    langFluent2: "طلاقة تامة",
+    langConv: "مستوى محادثة",
+    phoneLabel: "رقم الهاتف",
+    emailLabel: "البريد الإلكتروني",
+    pdfTitle: "طباعة / حفظ السيرة الذاتية كـ PDF",
+    pdfSub: "يحفظ نسخة جاهزة للطباعة بمقاس A4 مباشرة من متصفحك.",
+    pdfBtn: "طباعة / حفظ ملف PDF",
+    waCta: "راسلني عبر واتساب",
+    foot5: "أنس هيوا محمود · أربيل، العراق"
   }
 };
 
-function applyLanguage(lang) {
-  const isKu = lang === "ckb";
-  htmlEl.lang = isKu ? "ckb" : "en";
-  htmlEl.dir = isKu ? "rtl" : "ltr";
-  if (langToggle) {
-    langToggle.textContent = isKu ? "English" : "کوردی (سۆرانی)";
-  }
-  const dict = translations[lang];
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (key && dict[key] !== undefined) {
-      el.innerHTML = dict[key];
-    }
+let langAnimTimer = null;
+
+function applyLanguage(lang, animate = true) {
+  const validLang = translations[lang] ? lang : "en";
+  const isRtl = validLang === "ckb" || validLang === "ar";
+
+  langButtons.forEach((btn) => {
+    const isActive = btn.getAttribute("data-lang") === validLang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
-  updateSkillDrawer();
-  updateClock();
+
+  const swapContent = () => {
+    htmlEl.lang = validLang;
+    htmlEl.dir = isRtl ? "rtl" : "ltr";
+    const dict = translations[validLang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+    updateSkillDrawer();
+    updateClock();
+  };
+
+  if (!animate) {
+    swapContent();
+    return;
+  }
+
+  if (langAnimTimer) clearTimeout(langAnimTimer);
+
+  if (avatarRing) {
+    avatarRing.classList.remove("is-switching");
+    void avatarRing.offsetWidth;
+    avatarRing.classList.add("is-switching");
+  }
+
+  stageEl?.classList.add("is-lang-fading");
+
+  langAnimTimer = setTimeout(() => {
+    swapContent();
+    stageEl?.classList.remove("is-lang-fading");
+    setTimeout(() => {
+      avatarRing?.classList.remove("is-switching");
+    }, 620);
+  }, 190);
 }
 
-langToggle?.addEventListener("click", () => {
-  const next = htmlEl.lang === "ckb" ? "en" : "ckb";
-  applyLanguage(next);
+langButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const targetLang = btn.getAttribute("data-lang") || "en";
+    if (targetLang === htmlEl.lang) return;
+    applyLanguage(targetLang, true);
+  });
 });
 
 updateSkillDrawer();

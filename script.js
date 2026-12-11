@@ -13,12 +13,56 @@ function updateScrollProgress() {
   if (!scrollProgress) return;
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-  scrollProgress.style.width = `${pct.toFixed(2)}%`;
+  const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+  scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
 }
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress, { passive: true });
 updateScrollProgress();
+
+// Smooth Scroll Reveal (L2/L3)
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".reveal");
+  if (!targets.length) return;
+  if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("in-view"));
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in-view");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 }
+  );
+  targets.forEach((el) => obs.observe(el));
+}
+initScrollReveal();
+
+// Subtle Pointer Spotlight on Cards (rAF-throttled)
+function initCardSpotlights() {
+  if (prefersReducedMotion.matches) return;
+  document.querySelectorAll(".card-wrap").forEach((card) => {
+    let rafId = 0;
+    card.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse" || rafId) return;
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+          rafId = 0;
+        });
+      },
+      { passive: true }
+    );
+  });
+}
+initCardSpotlights();
 
 // Live Erbil clock
 function updateClock() {
@@ -116,7 +160,8 @@ const skillDetails = {
       desc: "Daily business numbers, client documents, and shipment records kept structured.",
       bullets: [
         "Microsoft Excel: booking trackers, ad spend & profit sheets, and China-to-Kurdistan shipment tables.",
-        "Microsoft Word: formatted travel itineraries, client proposals, invoices, and business letters."
+        "Microsoft Word: formatted travel itineraries, client proposals, invoices, and business letters.",
+        "Organize client contact lists, supplier quotes, and weekly operational checklists."
       ],
       tags: ["Excel Sheets", "Word Docs", "Tracking & Budgets"]
     },
@@ -183,7 +228,8 @@ const skillDetails = {
       desc: "ڕێکخستنی حیساباتی ڕۆژانە، بەڵگەنامەی کڕیاران و تۆمارەکانی گواستنەوە.",
       bullets: [
         "Excel: خشتەی حجزەکان، بودجەی ڕیکلام و قازانج، و لیستی بارەکانی چین بۆ کوردستان.",
-        "Word: ئامادەکردنی بەرنامەی گەشت، ئۆفەرەکان، پسوڵە و نووسراوی فەرمی."
+        "Word: ئامادەکردنی بەرنامەی گەشت، ئۆفەرەکان، پسوڵە و نووسراوی فەرمی.",
+        "ڕێکخستنی لیستی زانیاری کڕیاران، نرخی دابینکەرەکان و پشکنینی هەفتانەی کارەکان."
       ],
       tags: ["ئێکسڵ", "وۆرد", "بودجە و حیسابات"]
     },
@@ -250,7 +296,8 @@ const skillDetails = {
       desc: "تنظيم الحسابات اليومية، مستندات العملاء، وجداول تتبع الشحنات بدقة.",
       bullets: [
         "Excel: جداول الحجوزات، ميزانيات الإعلانات والأرباح، ومتابعة شحنات الصين إلى كردستان.",
-        "Word: إعداد برامج الرحلات، عروض الأسعار، الفواتير، والمراسلات الرسمية."
+        "Word: إعداد برامج الرحلات، عروض الأسعار، الفواتير، والمراسلات الرسمية.",
+        "تنظيم قوائم بيانات العملاء، عروض أسعار الموردين، وجداول المتابعة الأسبوعية."
       ],
       tags: ["جداول إكسل", "مستندات وورد", "تتبع وميزانيات"]
     },
@@ -268,66 +315,56 @@ const skillDetails = {
   }
 };
 
-const skillIcons = {
-  marketing: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#0B1F24" stroke="#3FE8D6" stroke-opacity="0.4" stroke-width="1.2"/><path d="M9 15.5H12.5L20.5 11V23L12.5 18.5H9C8.17 18.5 7.5 17.83 7.5 17C7.5 16.17 8.17 15.5 9 15.5Z" stroke="#3FE8D6" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.5 18.5L14 23.5" stroke="#3FE8D6" stroke-width="1.7" stroke-linecap="round"/><path d="M23.5 13.5C24.8 14.5 25.5 15.7 25.5 17C25.5 18.3 24.8 19.5 23.5 20.5" stroke="#8FF5E8" stroke-width="1.7" stroke-linecap="round"/><path d="M26 11.2C27.8 12.7 28.8 14.8 28.8 17C28.8 19.2 27.8 21.3 26 22.8" stroke="#3FE8D6" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/></svg>`,
-  ae: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#00005B" stroke="#9999FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#9999FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Ae</text></svg>`,
-  pr: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#00005B" stroke="#9999FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#9999FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Pr</text></svg>`,
-  ps: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#001E36" stroke="#31A8FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#31A8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Ps</text></svg>`,
-  office: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="20" height="20" rx="5" fill="#185ABD"/><text x="11" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">W</text><rect x="13" y="12" width="20" height="20" rx="5" fill="#107C41" stroke="#0A0F18" stroke-width="1.6"/><text x="23" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">X</text></svg>`,
-  ai: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#131126" stroke="#A89AF5" stroke-opacity="0.45" stroke-width="1.2"/><path d="M17 7.5L19.1 14.9L26.5 17L19.1 19.1L17 26.5L14.9 19.1L7.5 17L14.9 14.9L17 7.5Z" fill="#A89AF5" fill-opacity="0.22" stroke="#A89AF5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24.5" cy="9.5" r="1.7" fill="#3FE8D6"/><circle cx="9.5" cy="24.5" r="1.4" fill="#3FE8D6" fill-opacity="0.75"/></svg>`
-};
+const skillCards = document.querySelectorAll(".skill-card[data-skill]");
 
-let activeSkillKey = "marketing";
-const skillRows = document.querySelectorAll(".link-row[data-skill]");
-const detailBox = document.getElementById("skillDetail");
-const drawerBadge = document.getElementById("drawerBadge");
-const drawerIcon = document.getElementById("drawerIcon");
-const drawerTitle = document.getElementById("drawerTitle");
-const drawerDesc = document.getElementById("drawerDesc");
-const drawerList = document.getElementById("drawerList");
-const drawerTags = document.getElementById("drawerTags");
-
-function updateSkillDrawer() {
+function renderSkillCards() {
   const langKey = skillDetails[htmlEl.lang] ? htmlEl.lang : "en";
   const isRtl = langKey === "ckb" || langKey === "ar";
-  const item = skillDetails[langKey][activeSkillKey];
-  if (!item) return;
+  const dirValue = isRtl ? "rtl" : "ltr";
+  const dirAttr = isRtl ? ' dir="rtl"' : "";
 
-  detailBox?.classList.add("is-updating");
-  if (drawerBadge) {
-    drawerBadge.textContent = item.badge;
-    drawerBadge.setAttribute("dir", isRtl ? "rtl" : "ltr");
-  }
-  if (drawerIcon) drawerIcon.innerHTML = skillIcons[activeSkillKey] || "";
-  if (drawerTitle) {
-    drawerTitle.textContent = item.title;
-    drawerTitle.setAttribute("dir", isRtl ? "rtl" : "ltr");
-  }
-  if (drawerDesc) {
-    drawerDesc.textContent = item.desc;
-    drawerDesc.setAttribute("dir", isRtl ? "rtl" : "ltr");
-  }
-  if (drawerList) {
-    const dirAttr = isRtl ? ' dir="rtl"' : "";
-    drawerList.innerHTML = item.bullets.map((b) => `<li${dirAttr}>${b}</li>`).join("");
-  }
-  if (drawerTags) {
-    const dirAttr = isRtl ? ' dir="rtl"' : "";
-    drawerTags.innerHTML = item.tags.map((t) => `<span${dirAttr}>${t}</span>`).join("");
-  }
-  setTimeout(() => detailBox?.classList.remove("is-updating"), 140);
+  skillCards.forEach((card) => {
+    const key = card.getAttribute("data-skill");
+    const item = key ? skillDetails[langKey][key] : null;
+    if (!item) return;
+
+    const badgeEl = card.querySelector("[data-skill-badge]");
+    const descEl = card.querySelector("[data-skill-desc]");
+    const bulletsEl = card.querySelector("[data-skill-bullets]");
+    const tagsEl = card.querySelector("[data-skill-tags]");
+
+    if (badgeEl) {
+      badgeEl.textContent = item.badge;
+      badgeEl.setAttribute("dir", dirValue);
+    }
+    if (descEl) {
+      descEl.textContent = item.desc;
+      descEl.setAttribute("dir", dirValue);
+    }
+    if (bulletsEl) {
+      bulletsEl.innerHTML = item.bullets.map((b) => `<li${dirAttr}>${b}</li>`).join("");
+    }
+    if (tagsEl) {
+      tagsEl.innerHTML = item.tags.map((t) => `<span${dirAttr}>${t}</span>`).join("");
+    }
+  });
 }
 
-skillRows.forEach((row) => {
-  row.addEventListener("click", () => {
-    skillRows.forEach((r) => {
-      r.classList.remove("active");
-      r.setAttribute("aria-pressed", "false");
+skillCards.forEach((card) => {
+  const trigger = card.querySelector(".skill-trigger");
+  if (!trigger) return;
+
+  trigger.addEventListener("click", () => {
+    const wasExpanded = card.classList.contains("is-expanded");
+    skillCards.forEach((other) => {
+      other.classList.remove("is-expanded");
+      other.querySelector(".skill-trigger")?.setAttribute("aria-expanded", "false");
     });
-    row.classList.add("active");
-    row.setAttribute("aria-pressed", "true");
-    activeSkillKey = row.getAttribute("data-skill") || "marketing";
-    updateSkillDrawer();
+
+    if (!wasExpanded) {
+      card.classList.add("is-expanded");
+      trigger.setAttribute("aria-expanded", "true");
+    }
   });
 });
 
@@ -352,9 +389,8 @@ const translations = {
     heroLead: 'Founder of <strong class="gold-text">Gala Tourism</strong><br />Marketing &amp; Page Manager · Customer Support',
     heroBio: "In Erbil's tourism sector since 2023. I run Gala Tourism end to end: Meta &amp; TikTok ad campaigns, motion reels, trip bookings, and direct client support, alongside commercial freight sourcing from China to the Kurdistan Region.",
     callBtn: "Call +964 751 781 9424",
-    whatsappBtn: "WhatsApp",
-    emailBtn: "Email",
-    foot1: "Kurdish · English · Arabic · Direct Calls &amp; WhatsApp",
+    emailBtn: 'Email · <span dir="ltr">anasheewa@gmail.com</span>',
+    foot1: "Kurdish · English · Arabic · Direct Calls &amp; Email",
     cue1: "Experience &amp; Ventures",
     expKicker: "Track Record",
     expTitle: 'Work &amp; <span class="grad-gold">Experience</span>',
@@ -405,7 +441,7 @@ const translations = {
     acc2Title: "Social Pages &amp; Paid Advertising",
     acc2Body: "Creative hook scripting and reel editing → Meta &amp; TikTok campaign targeting → daily comment and DM follow-up until booking.",
     acc3Title: "Tourism &amp; Customer Support",
-    acc3Body: "Itinerary quoting and hotel/flight coordination → booking confirmation → direct WhatsApp support before, during, and after the trip.",
+    acc3Body: "Itinerary quoting and hotel/flight coordination → booking confirmation → direct phone and email support before, during, and after the trip.",
     foot4: "China Sourcing · Paid Ads · Direct Travel Ops",
     cue4: "Languages, Contact &amp; PDF",
     contactKicker: "Languages &amp; Connect",
@@ -421,7 +457,6 @@ const translations = {
     pdfTitle: "Print / Save CV as PDF",
     pdfSub: "Saves an A4 print-ready version directly from your browser.",
     pdfBtn: "Print / Save PDF File",
-    waCta: "Message on WhatsApp",
     foot5: "Anas Heewa Mahmoud · Erbil, Iraq"
   },
   ckb: {
@@ -431,9 +466,8 @@ const translations = {
     heroLead: 'دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong><br />بەڕێوەبەری بازاڕکردن و پەیج · پاڵپشتی کڕیاران',
     heroBio: "لە ساڵی ٢٠٢٣ەوە لە کەرتی گەشتیاریی هەولێر کاردەکەم. گەلا تووریزم بە شێوەیەکی سەربەخۆ بەڕێوەدەبەم: کەمپینی ڕیکلامی فەیسبووک و تیکتۆک، مۆشن گرافیک، ڕێکخستنی گەشت و وەڵامدانەوەی ڕاستەوخۆی گەشتیاران، لەگەڵ هاوردەکردنی کاڵا لە چینەوە بۆ هەرێمی کوردستان.",
     callBtn: 'پەیوەندی: <span dir="ltr">+964 751 781 9424</span>',
-    whatsappBtn: "واتساپ",
-    emailBtn: "ئیمەیڵ",
-    foot1: "کوردی · ئینگلیزی · عەرەبی · ئامادەم بۆ پەیوەندی و واتساپ",
+    emailBtn: 'ئیمەیڵ · <span dir="ltr">anasheewa@gmail.com</span>',
+    foot1: "کوردی · ئینگلیزی · عەرەبی · پەیوەندی ڕاستەوخۆ و ئیمەیڵ",
     cue1: "ئەزموون و کارەکان",
     expKicker: "ئەزموونی کار",
     expTitle: 'کار و <span class="grad-gold">ئەزموون</span>',
@@ -484,7 +518,7 @@ const translations = {
     acc2Title: "پەیجی سۆشیال میدیا و ڕیکلامی پارەدراو",
     acc2Body: "ئامادەکردنی سکریپت و مۆنتاژی ڕیڵز ← ئامانجگرتنی کەمپین لە مێتا و تیکتۆک ← بەدواداچوونی ڕۆژانەی کۆمێنت و نامە تا حجز.",
     acc3Title: "گەشتیاری و پاڵپشتی کڕیاران",
-    acc3Body: "ئامادەکردنی نرخ و هەماهەنگی هوتێل و فڕۆکە ← دڵنیاکردنەوەی حجز ← پاڵپشتی ڕاستەوخۆ لە واتساپ پێش، لە کاتی و دوای گەشت.",
+    acc3Body: "ئامادەکردنی نرخ و هەماهەنگی هوتێل و فڕۆکە ← دڵنیاکردنەوەی حجز ← پاڵپشتی ڕاستەوخۆ لە ڕێگەی تەلەفۆن و ئیمەیڵ پێش، لە کاتی و دوای گەشت.",
     foot4: "هاوردەکردن لە چین · ڕیکلامی پارەدراو · گەشتیاری",
     cue4: "زمانەکان، پەیوەندی و PDF",
     contactKicker: "زمانەکان و پەیوەندی",
@@ -500,7 +534,6 @@ const translations = {
     pdfTitle: "چاپکردن / پاشەکەوتکردنی CV وەک PDF",
     pdfSub: "نوسخەیەکی ئامادەی چاپ بە قەبارەی A4 ڕاستەوخۆ لە وێبگەڕەکەتەوە پاشەکەوت دەکات.",
     pdfBtn: "چاپکردن / دابەزاندنی PDF",
-    waCta: "نامە بنێرە لە واتساپ",
     foot5: "ئەنەس هیوا مەحمود · هەولێر، عێراق"
   },
   ar: {
@@ -510,9 +543,8 @@ const translations = {
     heroLead: 'مؤسس <strong class="gold-text">غالا للسياحة (Gala Tourism)</strong><br />مدير تسويق وصفحات · دعم العملاء',
     heroBio: "أعمل في قطاع السياحة في أربيل منذ عام 2023. أدير شركة غالا للسياحة بشكل مستقل: حملات إعلانات ميتا وتيك توك، فيديوهات الموشن، تنظيم الرحلات وحجوزاتها، والدعم المباشر للعملاء، إلى جانب استيراد البضائع والشحن التجاري من الصين إلى إقليم كردستان.",
     callBtn: 'اتصال: <span dir="ltr">+964 751 781 9424</span>',
-    whatsappBtn: "واتساب",
-    emailBtn: "البريد الإلكتروني",
-    foot1: "الكردية · الإنجليزية · العربية · متاح للاتصال المباشر والواتساب",
+    emailBtn: 'البريد الإلكتروني · <span dir="ltr">anasheewa@gmail.com</span>',
+    foot1: "الكردية · الإنجليزية · العربية · متاح للاتصال المباشر والبريد الإلكتروني",
     cue1: "الخبرات والمشاريع",
     expKicker: "السجل المهني",
     expTitle: 'العمل <span class="grad-gold">والخبرة</span>',
@@ -563,7 +595,7 @@ const translations = {
     acc2Title: "صفحات التواصل والإعلانات الممولة",
     acc2Body: "كتابة الخطاف الإعلاني ومونتاج الريلز ← استهداف حملات ميتا وتيك توك ← المتابعة اليومية للتعليقات والرسائل حتى إتمام الحجز.",
     acc3Title: "السياحة ودعم العملاء",
-    acc3Body: "تسعير برامج الرحلات وتنسيق الفنادق والطيران ← تأكيد الحجز ← دعم مباشر عبر واتساب قبل الرحلة وأثناءها وبعدها.",
+    acc3Body: "تسعير برامج الرحلات وتنسيق الفنادق والطيران ← تأكيد الحجز ← دعم مباشر عبر الهاتف والبريد الإلكتروني قبل الرحلة وأثناءها وبعدها.",
     foot4: "الاستيراد من الصين · الإعلانات الممولة · عمليات السياحة",
     cue4: "اللغات، التواصل و PDF",
     contactKicker: "اللغات والتواصل",
@@ -579,7 +611,6 @@ const translations = {
     pdfTitle: "طباعة / حفظ السيرة الذاتية كـ PDF",
     pdfSub: "يحفظ نسخة جاهزة للطباعة بمقاس A4 مباشرة من متصفحك.",
     pdfBtn: "طباعة / حفظ ملف PDF",
-    waCta: "راسلني عبر واتساب",
     foot5: "أنس هيوا محمود · أربيل، العراق"
   }
 };
@@ -634,7 +665,7 @@ function applyLanguage(lang, animate = true) {
         el.setAttribute("dir", isRtl ? "rtl" : "ltr");
       }
     });
-    updateSkillDrawer();
+    renderSkillCards();
     updateClock();
     positionLangPill(shouldAnimate);
   };
@@ -676,4 +707,4 @@ window.addEventListener("resize", () => positionLangPill(false));
 document.fonts?.ready?.then(() => positionLangPill(false));
 positionLangPill(false);
 
-updateSkillDrawer();
+renderSkillCards();

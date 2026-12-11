@@ -1,20 +1,37 @@
 :root {
   --void: #040609;
+  --void-rgb: 4, 6, 9;
   --panel: #0a0f18;
+  --panel-rgb: 10, 15, 24;
   --panel-2: #0d1420;
+  --panel-2-rgb: 13, 20, 32;
   --line: rgba(143, 164, 181, 0.16);
   --line-strong: rgba(143, 164, 181, 0.32);
   --text-1: #eef5f4;
   --text-2: #94a8ba;
   --text-3: #7b8fa1;
   --cyan: #3fe8d6;
+  --cyan-rgb: 63, 232, 214;
   --cyan-soft: #8ff5e8;
   --blue: #3d6de0;
+  --blue-rgb: 61, 109, 224;
   --gold: #d9c27e;
+  --gold-rgb: 217, 194, 126;
   --gold-bright: #f0dba8;
+  --gold-bright-rgb: 240, 219, 168;
+  --gold-hover: #f6e6be;
   --violet: #a89af5;
+  --violet-rgb: 168, 154, 245;
   --amber: #e8a13f;
+  --amber-rgb: 232, 161, 63;
   --amber-soft: #f5cf8f;
+  --print-bg: #ffffff;
+  --print-surface: #f8f9fa;
+  --print-text: #111111;
+  --print-muted: #374151;
+  --print-border: #d0d5dd;
+  --print-pill: #f1f5f9;
+  --print-pill-border: #cbd5e1;
 }
 
 * {
@@ -76,11 +93,13 @@ html[lang="ar"] body {
   top: 0;
   left: 0;
   height: 3px;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
   z-index: 100;
   background: linear-gradient(90deg, var(--cyan), var(--gold-bright));
-  box-shadow: 0 0 10px rgba(63, 232, 214, 0.55);
-  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.55);
+  will-change: transform;
 }
 
 /* Floating Top Control Bar */
@@ -225,6 +244,36 @@ html[lang="ar"] body {
   transition: border-color 0.2s ease;
 }
 
+.card-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--cyan-rgb), 0.06), transparent 65%);
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.card-wrap:hover::after {
+  opacity: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .border-cyan {
   border-color: rgba(63, 232, 214, 0.3);
   border-top: 2px solid var(--cyan);
@@ -243,6 +292,8 @@ html[lang="ar"] body {
 }
 
 .card-inner {
+  position: relative;
+  z-index: 1;
   background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
   border-radius: 15px;
   padding: 28px 22px 22px;
@@ -252,12 +303,12 @@ html[lang="ar"] body {
 }
 
 .stage [data-i18n],
-.stage .detail-drawer {
+.stage .skill-body-inner {
   transition: opacity 0.2s ease;
 }
 
 .stage.is-lang-fading [data-i18n],
-.stage.is-lang-fading .detail-drawer {
+.stage.is-lang-fading .skill-body-inner {
   opacity: 0;
 }
 
@@ -276,7 +327,7 @@ html[lang="ar"] body {
 .card-head :is(h1, h2, h3, .lead, .sub-copy),
 .tier-box :is(h3, .tier-desc, .tier-bullets li),
 .accordion-item :is(strong, .acc-body),
-.detail-drawer :is(h3, .drawer-desc, .drawer-list li),
+.skill-card :is(.row-title, .row-meta, .skill-desc, .skill-bullets li),
 .pdf-info :is(strong, span) {
   text-align: left;
 }
@@ -420,8 +471,8 @@ h1, h2, h3 {
 h1 { font-size: clamp(28px, 6vw, 33px); font-weight: 800; line-height: 1.15; }
 h2 { font-size: 20px; font-weight: 800; line-height: 1.25; }
 
-html[lang="ckb"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text),
-html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
+html[lang="ckb"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text),
+html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
   letter-spacing: 0;
   text-transform: none;
 }
@@ -443,6 +494,7 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
 
 .cta-btn {
   width: 100%;
+  min-height: 44px;
   border: none;
   font-family: inherit;
   cursor: pointer;
@@ -462,8 +514,8 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
 
 .cta-cyan {
   background: var(--cyan);
-  color: #040609;
-  box-shadow: 0 8px 22px rgba(63, 232, 214, 0.22);
+  color: var(--void);
+  box-shadow: 0 8px 22px rgba(var(--cyan-rgb), 0.22);
 }
 
 .cta-cyan:hover {
@@ -472,25 +524,20 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
 
 .cta-gold {
   background: var(--gold-bright);
-  color: #040609;
-  box-shadow: 0 8px 22px rgba(217, 194, 126, 0.2);
+  color: var(--void);
+  box-shadow: 0 8px 22px rgba(var(--gold-rgb), 0.2);
 }
 
 .cta-gold:hover {
-  background: #f6e6be;
-}
-
-.dual-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  background: var(--gold-hover);
 }
 
 .pill-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 11px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line);
@@ -498,12 +545,17 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 .pill-btn:hover {
-  border-color: rgba(63, 232, 214, 0.5);
-  background: rgba(63, 232, 214, 0.08);
+  border-color: rgba(var(--cyan-rgb), 0.5);
+  background: rgba(var(--cyan-rgb), 0.08);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(0);
 }
 
 /* Scroll Cue */
@@ -576,7 +628,7 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
 
 .filter-tab.active {
   background: var(--gold-bright);
-  color: #040609;
+  color: var(--void);
   border-color: transparent;
 }
 
@@ -611,7 +663,7 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   padding: 3px 9px;
   border-radius: 6px;
   background: var(--gold-bright);
-  color: #040609;
+  color: var(--void);
   margin-bottom: 8px;
 }
 
@@ -654,38 +706,51 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   border: 1px solid rgba(240, 219, 168, 0.25);
 }
 
-/* Interactive Link Rows */
+/* In-Place Expanding Skill Cards */
 .link-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
-.link-row {
+.skill-card {
   width: 100%;
-  text-align: start;
-  font-family: inherit;
-  padding: 12px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--line);
   color: var(--text-1);
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(var(--cyan-rgb), 0.48);
+  background: rgba(var(--cyan-rgb), 0.045);
+}
+
+.skill-card.is-expanded {
+  border-color: rgba(var(--violet-rgb), 0.65);
+  background: linear-gradient(165deg, rgba(var(--violet-rgb), 0.11), rgba(var(--cyan-rgb), 0.04));
+  box-shadow: 0 10px 26px rgba(var(--void-rgb), 0.42);
+}
+
+.skill-trigger {
+  width: 100%;
+  min-height: 58px;
+  text-align: start;
+  font-family: inherit;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.link-row:hover {
-  border-color: rgba(63, 232, 214, 0.48);
-  background: rgba(63, 232, 214, 0.06);
-}
-
-.link-row.active {
-  border-color: rgba(168, 154, 245, 0.65);
-  background: rgba(168, 154, 245, 0.1);
 }
 
 .skill-icon {
@@ -695,6 +760,17 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transform-origin: center;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.08);
+}
+
+.skill-card.is-expanded .skill-icon {
+  transform: scale(1.38);
+  filter: drop-shadow(0 4px 12px rgba(var(--violet-rgb), 0.35));
 }
 
 .skill-icon svg {
@@ -710,58 +786,52 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   flex-direction: column;
   gap: 2px;
 }
-.row-title { font-size: 14px; font-weight: 700; }
+.row-title { font-size: 14px; font-weight: 700; color: var(--text-1); }
 .row-meta { font-size: 11.5px; color: var(--text-2); }
-.row-chev { font-size: 19px; color: var(--text-3); flex-shrink: 0; transition: transform 0.2s ease, color 0.2s ease; }
-.link-row:hover .row-chev, .link-row.active .row-chev { color: var(--cyan); transform: translateX(3px); }
-
-.detail-drawer {
-  padding: 16px;
-  border-radius: 10px;
-  background: rgba(63, 232, 214, 0.05);
-  border: 1px solid rgba(63, 232, 214, 0.28);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: opacity 0.16s ease, border-color 0.2s ease;
-}
-
-.detail-drawer.is-updating {
-  opacity: 0.72;
-}
-
-.drawer-head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.drawer-title-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.drawer-icon {
-  width: 28px;
-  height: 28px;
+.row-chev {
+  font-size: 19px;
+  color: var(--text-3);
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  line-height: 1;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+.skill-card:hover .row-chev {
+  color: var(--cyan);
+  transform: translateX(3px);
+}
+.skill-card.is-expanded .row-chev {
+  color: var(--violet);
+  transform: rotate(90deg);
 }
 
-.drawer-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.skill-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.26s ease;
 }
 
-.drawer-title-row h3 {
-  min-width: 0;
+.skill-card.is-expanded .skill-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
-.drawer-badge {
+.skill-body-inner {
+  overflow: hidden;
+  padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card.is-expanded .skill-body-inner {
+  padding: 4px 15px 15px;
+}
+
+.skill-badge {
   align-self: flex-start;
   font-size: 10.5px;
   font-weight: 700;
@@ -769,24 +839,18 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   text-transform: uppercase;
   padding: 3px 9px;
   border-radius: 6px;
-  background: rgba(168, 154, 245, 0.15);
+  background: rgba(var(--violet-rgb), 0.16);
   color: var(--violet);
-  border: 1px solid rgba(168, 154, 245, 0.35);
+  border: 1px solid rgba(var(--violet-rgb), 0.35);
 }
 
-.detail-drawer h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-1);
-}
-
-.drawer-desc {
+.skill-desc {
   font-size: 13.5px;
   color: var(--cyan-soft);
   line-height: 1.6;
 }
 
-.drawer-list {
+.skill-bullets {
   padding-inline-start: 18px;
   font-size: 12.5px;
   color: var(--text-1);
@@ -796,21 +860,21 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
   gap: 5px;
 }
 
-.drawer-tags {
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
-.drawer-tags span {
+.skill-tags span {
   font-size: 10.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(63, 232, 214, 0.1);
+  background: rgba(var(--cyan-rgb), 0.1);
   color: var(--cyan-soft);
-  border: 1px solid rgba(63, 232, 214, 0.25);
+  border: 1px solid rgba(var(--cyan-rgb), 0.25);
 }
 
 /* Accordions */
@@ -953,43 +1017,59 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .drawer-badge, .cue-text) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media print {
   * { box-shadow: none !important; }
-  body { background: #ffffff; color: #111111; padding: 0; }
+  body { background: var(--print-bg); color: var(--print-text); padding: 0; }
   .no-print, .bg-glow, .bg-circuit { display: none !important; }
   .stage { max-width: 100%; gap: 14px; }
+  .reveal { opacity: 1 !important; transform: none !important; }
   .card-wrap {
-    background: #ffffff !important;
-    border: 1px solid #d0d5dd !important;
+    background: var(--print-bg) !important;
+    border: 1px solid var(--print-border) !important;
     border-radius: 10px;
   }
-  .card-inner { background: #ffffff !important; border-radius: 9px; padding: 16px; }
-  .tier-box, .accordion-item, .detail-drawer, .contact-item { break-inside: avoid; }
+  .card-wrap::after { display: none !important; }
+  .card-inner { background: var(--print-bg) !important; border-radius: 9px; padding: 16px; }
+  .tier-box, .accordion-item, .skill-card, .contact-item { break-inside: avoid; }
   .tier-box.is-hidden { display: block !important; }
-  .tier-box, .link-row, .accordion-item, .detail-drawer, .lang-box, .contact-item {
-    background: #f8f9fa !important;
-    border-color: #d0d5dd !important;
-    color: #111111 !important;
+  .tier-box, .skill-card, .accordion-item, .lang-box, .contact-item {
+    background: var(--print-surface) !important;
+    border-color: var(--print-border) !important;
+    color: var(--print-text) !important;
   }
-  .kicker-pill, .ribbon, .drawer-badge, .mini-tags span, .drawer-tags span {
-    background: #f1f5f9 !important;
-    color: #111111 !important;
-    border-color: #cbd5e1 !important;
+  .kicker-pill, .ribbon, .skill-badge, .mini-tags span, .skill-tags span {
+    background: var(--print-pill) !important;
+    color: var(--print-text) !important;
+    border-color: var(--print-pill-border) !important;
   }
-  .skill-icon, .drawer-icon {
+  .skill-icon {
+    transform: none !important;
+    filter: none !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-  .acc-body { max-height: none !important; opacity: 1 !important; margin-top: 6px !important; }
-  .grad-cyan, .grad-gold, .grad-violet, .grad-amber, .gold-text, .tier-sub, .contact-item strong, .drawer-desc, .drawer-list {
-    color: #111111 !important;
+  .skill-body {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
   }
-  .sub-copy, .tier-desc, .row-meta, .acc-body { color: #374151 !important; }
+  .skill-body-inner {
+    padding: 4px 15px 14px !important;
+  }
+  .acc-body { max-height: none !important; opacity: 1 !important; margin-top: 6px !important; }
+  .grad-cyan, .grad-gold, .grad-violet, .grad-amber, .gold-text, .tier-sub, .contact-item strong, .skill-desc, .skill-bullets {
+    color: var(--print-text) !important;
+  }
+  .sub-copy, .tier-desc, .row-meta, .acc-body { color: var(--print-muted) !important; }
 }

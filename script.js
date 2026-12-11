@@ -1,7 +1,10 @@
 const htmlEl = document.documentElement;
 const stageEl = document.querySelector(".stage");
 const avatarRing = document.querySelector(".avatar-ring");
+const langSwitch = document.querySelector(".lang-switch");
+const langPill = document.querySelector(".lang-pill");
 const langButtons = document.querySelectorAll(".lang-btn[data-lang]");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const erbilClock = document.getElementById("erbilClock");
 const scrollProgress = document.getElementById("scrollProgress");
 
@@ -286,19 +289,31 @@ const drawerTags = document.getElementById("drawerTags");
 
 function updateSkillDrawer() {
   const langKey = skillDetails[htmlEl.lang] ? htmlEl.lang : "en";
+  const isRtl = langKey === "ckb" || langKey === "ar";
   const item = skillDetails[langKey][activeSkillKey];
   if (!item) return;
 
   detailBox?.classList.add("is-updating");
-  if (drawerBadge) drawerBadge.textContent = item.badge;
+  if (drawerBadge) {
+    drawerBadge.textContent = item.badge;
+    drawerBadge.setAttribute("dir", isRtl ? "rtl" : "ltr");
+  }
   if (drawerIcon) drawerIcon.innerHTML = skillIcons[activeSkillKey] || "";
-  if (drawerTitle) drawerTitle.textContent = item.title;
-  if (drawerDesc) drawerDesc.textContent = item.desc;
+  if (drawerTitle) {
+    drawerTitle.textContent = item.title;
+    drawerTitle.setAttribute("dir", isRtl ? "rtl" : "ltr");
+  }
+  if (drawerDesc) {
+    drawerDesc.textContent = item.desc;
+    drawerDesc.setAttribute("dir", isRtl ? "rtl" : "ltr");
+  }
   if (drawerList) {
-    drawerList.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join("");
+    const dirAttr = isRtl ? ' dir="rtl"' : "";
+    drawerList.innerHTML = item.bullets.map((b) => `<li${dirAttr}>${b}</li>`).join("");
   }
   if (drawerTags) {
-    drawerTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
+    const dirAttr = isRtl ? ' dir="rtl"' : "";
+    drawerTags.innerHTML = item.tags.map((t) => `<span${dirAttr}>${t}</span>`).join("");
   }
   setTimeout(() => detailBox?.classList.remove("is-updating"), 140);
 }
@@ -569,7 +584,31 @@ const translations = {
   }
 };
 
-let langAnimTimer = null;
+let langFadeTimer = null;
+let avatarTimer = null;
+
+function positionLangPill(animate = true) {
+  if (!langSwitch || !langPill) return;
+  const activeBtn = langSwitch.querySelector(".lang-btn.active");
+  if (!activeBtn) return;
+
+  const switchRect = langSwitch.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  if (btnRect.width <= 0) return;
+
+  const offsetX = btnRect.left - switchRect.left - langSwitch.clientLeft;
+  const useTransition = animate && !prefersReducedMotion.matches;
+
+  if (!useTransition) langPill.classList.add("no-transition");
+  langPill.style.width = `${btnRect.width.toFixed(2)}px`;
+  langPill.style.transform = `translateX(${offsetX.toFixed(2)}px)`;
+  langPill.classList.add("is-ready");
+
+  if (!useTransition) {
+    void langPill.offsetWidth;
+    langPill.classList.remove("no-transition");
+  }
+}
 
 function applyLanguage(lang, animate = true) {
   const validLang = translations[lang] ? lang : "en";
@@ -581,42 +620,48 @@ function applyLanguage(lang, animate = true) {
     btn.setAttribute("aria-pressed", String(isActive));
   });
 
+  const shouldAnimate = animate && !prefersReducedMotion.matches;
+  positionLangPill(shouldAnimate);
+
   const swapContent = () => {
     htmlEl.lang = validLang;
-    htmlEl.dir = isRtl ? "rtl" : "ltr";
+    htmlEl.dir = "ltr";
     const dict = translations[validLang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key && dict[key] !== undefined) {
         el.innerHTML = dict[key];
+        el.setAttribute("dir", isRtl ? "rtl" : "ltr");
       }
     });
     updateSkillDrawer();
     updateClock();
+    positionLangPill(shouldAnimate);
   };
 
-  if (!animate) {
+  if (!shouldAnimate) {
     swapContent();
     return;
   }
 
-  if (langAnimTimer) clearTimeout(langAnimTimer);
+  if (langFadeTimer) clearTimeout(langFadeTimer);
+  if (avatarTimer) clearTimeout(avatarTimer);
+
+  stageEl?.classList.add("is-lang-fading");
 
   if (avatarRing) {
     avatarRing.classList.remove("is-switching");
     void avatarRing.offsetWidth;
     avatarRing.classList.add("is-switching");
+    avatarTimer = setTimeout(() => {
+      avatarRing.classList.remove("is-switching");
+    }, 780);
   }
 
-  stageEl?.classList.add("is-lang-fading");
-
-  langAnimTimer = setTimeout(() => {
+  langFadeTimer = setTimeout(() => {
     swapContent();
     stageEl?.classList.remove("is-lang-fading");
-    setTimeout(() => {
-      avatarRing?.classList.remove("is-switching");
-    }, 620);
-  }, 190);
+  }, 160);
 }
 
 langButtons.forEach((btn) => {
@@ -626,5 +671,9 @@ langButtons.forEach((btn) => {
     applyLanguage(targetLang, true);
   });
 });
+
+window.addEventListener("resize", () => positionLangPill(false));
+document.fonts?.ready?.then(() => positionLangPill(false));
+positionLangPill(false);
 
 updateSkillDrawer();

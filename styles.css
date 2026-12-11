@@ -1068,46 +1068,372 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 }
 
 @media print {
-  * { box-shadow: none !important; }
-  body { background: var(--print-bg); color: var(--print-text); padding: 0; }
-  .no-print, .bg-glow, .bg-circuit, .typed-cursor { display: none !important; }
-  .stage { max-width: 100%; gap: 14px; }
-  .reveal { opacity: 1 !important; transform: none !important; }
+  @page {
+    size: A4 portrait;
+    margin: 7mm;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: var(--print-bg);
+    color: var(--print-text);
+    padding: 0;
+    margin: 0;
+    min-height: 0 !important;
+    height: auto !important;
+    display: block !important;
+    font-size: 9.5px;
+  }
+
+  .no-print,
+  .bg-glow,
+  .bg-circuit,
+  .typed-cursor,
+  .row-chev,
+  .acc-plus {
+    display: none !important;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  #card-profile {
+    grid-column: 1 / -1;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .card-wrap {
     background: var(--print-bg) !important;
     border: 1px solid var(--print-border) !important;
-    border-radius: 10px;
+    border-radius: 9px;
+    height: 100%;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
-  .card-wrap::after { display: none !important; }
-  .card-inner { background: var(--print-bg) !important; border-radius: 9px; padding: 16px; }
-  .tier-box, .accordion-item, .skill-card, .contact-item { break-inside: avoid; }
-  .tier-box.is-hidden { display: block !important; }
-  .tier-box, .skill-card, .accordion-item, .lang-box, .contact-item {
-    background: var(--print-surface) !important;
-    border-color: var(--print-border) !important;
-    color: var(--print-text) !important;
+
+  .card-wrap::after {
+    display: none !important;
   }
-  .kicker-pill, .ribbon, .skill-badge, .mini-tags span, .skill-tags span {
-    background: var(--print-pill) !important;
-    color: var(--print-text) !important;
-    border-color: var(--print-pill-border) !important;
+
+  .card-inner {
+    background: var(--print-bg) !important;
+    border-radius: 8px;
+    padding: 8px 10px;
+    gap: 6px;
+    height: 100%;
   }
+
+  .card-head {
+    gap: 3px;
+  }
+
+  #card-profile .card-head {
+    gap: 3px;
+  }
+
+  .avatar-ring {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 2px;
+  }
+
+  .avatar-ring img {
+    width: 44px;
+    height: 44px;
+    border-width: 1.5px;
+    border-color: var(--print-border);
+  }
+
+  h1 {
+    font-size: 16px;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .kicker-pill {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .lead {
+    font-size: 10px;
+    line-height: 1.3;
+    gap: 1px;
+  }
+
+  .lead-typed-line {
+    min-height: 0;
+  }
+
+  .sub-copy {
+    font-size: 9.5px;
+    line-height: 1.35;
+    max-width: 640px;
+  }
+
+  .tier-stack {
+    gap: 5px;
+  }
+
+  .tier-box {
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+
+  .tier-box,
+  .accordion-item,
+  .skill-card,
+  .contact-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tier-box.is-hidden {
+    display: block !important;
+  }
+
+  .ribbon {
+    font-size: 8px;
+    padding: 1px 6px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+  }
+
+  .tier-top {
+    margin-bottom: 2px;
+  }
+
+  .tier-top h3 {
+    font-size: 10.5px;
+  }
+
+  .tier-sub {
+    font-size: 9px;
+  }
+
+  .tier-desc {
+    font-size: 9px;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+
+  .tier-bullets {
+    font-size: 8.5px;
+    line-height: 1.3;
+    padding-inline-start: 12px;
+  }
+
+  .tier-bullets li + li {
+    margin-top: 2px;
+  }
+
+  .mini-tags {
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .mini-tags span {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .link-stack {
+    gap: 5px;
+  }
+
+  .skill-card {
+    border-radius: 7px;
+  }
+
+  .skill-trigger {
+    min-height: 0;
+    padding: 5px 8px;
+    gap: 8px;
+  }
+
   .skill-icon {
+    width: 22px;
+    height: 22px;
     transform: none !important;
     filter: none !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-  .skill-body {
+
+  .row-main {
+    gap: 1px;
+  }
+
+  .row-title {
+    font-size: 10px;
+  }
+
+  .row-meta {
+    font-size: 8.5px;
+  }
+
+  .skill-card:not(.is-expanded) .skill-body {
+    display: none !important;
+  }
+
+  .skill-card.is-expanded .skill-body {
     grid-template-rows: 1fr !important;
     opacity: 1 !important;
   }
-  .skill-body-inner {
-    padding: 4px 15px 14px !important;
+
+  .skill-card.is-expanded .skill-body-inner {
+    padding: 2px 8px 6px !important;
+    gap: 4px;
   }
-  .acc-body { max-height: none !important; opacity: 1 !important; margin-top: 6px !important; }
-  .grad-cyan, .grad-gold, .grad-violet, .grad-amber, .gold-text, .tier-sub, .contact-item strong, .skill-desc, .skill-bullets {
+
+  .skill-badge {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .skill-desc {
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .skill-bullets {
+    font-size: 8.5px;
+    line-height: 1.3;
+    padding-inline-start: 12px;
+    gap: 2px;
+  }
+
+  .skill-tags {
+    gap: 3px;
+    padding-top: 1px;
+  }
+
+  .skill-tags span {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .accordion-list {
+    gap: 5px;
+  }
+
+  .accordion-item {
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+
+  .acc-head {
+    font-size: 10px;
+  }
+
+  .acc-body {
+    max-height: none !important;
+    opacity: 1 !important;
+    margin-top: 3px !important;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .lang-grid {
+    gap: 5px;
+  }
+
+  .lang-box {
+    padding: 5px 6px;
+    border-radius: 7px;
+  }
+
+  .lang-box strong {
+    font-size: 9.5px;
+  }
+
+  .lang-box span {
+    font-size: 8.5px;
+  }
+
+  .contact-box {
+    gap: 5px;
+  }
+
+  .contact-item {
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+
+  .contact-item span {
+    font-size: 9px;
+  }
+
+  .contact-item strong {
+    font-size: 10px;
+  }
+
+  .card-foot {
+    margin-top: auto;
+    font-size: 8.5px;
+    padding-top: 4px;
+  }
+
+  .tier-box,
+  .skill-card,
+  .accordion-item,
+  .lang-box,
+  .contact-item {
+    background: var(--print-surface) !important;
+    border-color: var(--print-border) !important;
     color: var(--print-text) !important;
   }
-  .sub-copy, .tier-desc, .row-meta, .acc-body { color: var(--print-muted) !important; }
+
+  .kicker-pill,
+  .ribbon,
+  .skill-badge,
+  .mini-tags span,
+  .skill-tags span {
+    background: var(--print-pill) !important;
+    color: var(--print-text) !important;
+    border-color: var(--print-pill-border) !important;
+  }
+
+  .grad-cyan,
+  .grad-gold,
+  .grad-violet,
+  .grad-amber,
+  .gold-text,
+  .tier-sub,
+  .contact-item strong,
+  .skill-desc,
+  .skill-bullets,
+  .lang-box span {
+    color: var(--print-text) !important;
+  }
+
+  .sub-copy,
+  .tier-desc,
+  .row-meta,
+  .acc-body,
+  .card-foot {
+    color: var(--print-muted) !important;
+  }
 }

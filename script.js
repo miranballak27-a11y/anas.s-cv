@@ -168,13 +168,13 @@ const skillDetails = {
     ai: {
       badge: "Practical Tooling",
       title: "AI Tools & Workflows",
-      desc: "Daily use for Kurdish, Arabic, and English ad copy variants, voiceover drafts, visual concepts, and faster DM reply templates.",
+      desc: "Daily workflow powered by Claude Code, Antigravity, Google Gemini, and ChatGPT Codex for automation, multilingual ad copy, and rapid execution.",
       bullets: [
-        "Drafting multilingual ad scripts and testing campaign angles.",
-        "Preparing voiceover drafts and visual concepts for commercial reels.",
-        "Structuring quick-reply templates so client inquiries get answered fast."
+        "Building automations, landing pages, and content workflows with Claude Code, Antigravity, and ChatGPT Codex.",
+        "Using Google Gemini for multilingual Kurdish, Arabic, and English ad scripts, research, and campaign angles.",
+        "Drafting voiceover scripts, visual concepts, and quick-reply templates so client inquiries move faster."
       ],
-      tags: ["Ad Copy", "Voiceover Drafts", "Reply Speed"]
+      tags: ["Claude Code", "Antigravity", "Google Gemini", "ChatGPT Codex"]
     }
   },
   ckb: {
@@ -236,13 +236,13 @@ const skillDetails = {
     ai: {
       badge: "ئامرازی پراکتیکی",
       title: "زیرەکی دەستکرد (AI)",
-      desc: "بەکارهێنانی ڕۆژانە بۆ نووسینی تێکستی ڕیکلام بە کوردی، عەرەبی و ئینگلیزی، دەنگ و خێراکردنی وەڵامدانەوە.",
+      desc: "بەکارهێنانی ڕۆژانەی Claude Code، Antigravity، Google Gemini و ChatGPT Codex بۆ ئۆتۆمەیشن، تێکستی ڕیکلام بە سێ زمان و جێبەجێکردنی خێرا.",
       bullets: [
-        "ئامادەکردنی سکریپتی ڕیکلام و بیرۆکەی کەمپین بە سێ زمان.",
-        "ئامادەکردنی دەنگ و بیرۆکەی وێنە بۆ ڕیڵزی بازرگانی.",
-        "ڕێکخستنی قاڵبی وەڵامدانەوەی خێرا بۆ نامەی کڕیارەکان."
+        "دروستکردنی ئۆتۆمەیشن، پەڕەی وێب و سیستەمی کارکردن لەگەڵ Claude Code، Antigravity و ChatGPT Codex.",
+        "بەکارهێنانی Google Gemini بۆ سکریپتی ڕیکلام بە کوردی، عەرەبی و ئینگلیزی و توێژینەوەی کەمپین.",
+        "ئامادەکردنی دەقی دەنگ، بیرۆکەی وێنە و قاڵبی وەڵامدانەوەی خێرا بۆ نامەی کڕیاران."
       ],
-      tags: ["تێکستی ڕیکلام", "دەنگ و بیرۆکە", "وەڵامدانەوەی خێرا"]
+      tags: ["Claude Code", "Antigravity", "Google Gemini", "ChatGPT Codex"]
     }
   },
   ar: {
@@ -304,13 +304,13 @@ const skillDetails = {
     ai: {
       badge: "أدوات عملية",
       title: "أدوات وسير عمل الذكاء الاصطناعي",
-      desc: "استخدام يومي لصياغة نصوص الإعلانات بالعربية والكردية والإنجليزية، مسودات التعليق الصوتي، الأفكار البصرية، وتسريع الرد على العملاء.",
+      desc: "سير عمل يومي يعتمد على Claude Code وAntigravity وGoogle Gemini وChatGPT Codex للأتمتة، صياغة الإعلانات متعددة اللغات، وسرعة التنفيذ.",
       bullets: [
-        "صياغة نصوص إعلانية متعددة اللغات واختبار زوايا الحملة.",
-        "إعداد مسودات التعليق الصوتي والأفكار البصرية للريلز التجاري.",
-        "بناء قوالب ردود سريعة للإجابة على استفسارات العملاء دون تأخير."
+        "بناء الأتمتة وصفحات الويب وسير العمل باستخدام Claude Code وAntigravity وChatGPT Codex.",
+        "استخدام Google Gemini لصياغة نصوص إعلانية بالكردية والعربية والإنجليزية وبحث زوايا الحملات.",
+        "إعداد مسودات التعليق الصوتي والأفكار البصرية وقوالب الرد السريع لاستفسارات العملاء."
       ],
-      tags: ["نصوص إعلانية", "أفكار وصوت", "سرعة الرد"]
+      tags: ["Claude Code", "Antigravity", "Google Gemini", "ChatGPT Codex"]
     }
   }
 };
@@ -431,7 +431,7 @@ const translations = {
     sk6Title: "Microsoft Word &amp; Excel",
     sk6Meta: "Proposals, Tracking &amp; Budgets",
     sk5Title: "AI Tools &amp; Workflows",
-    sk5Meta: "Ad Copy, Voiceovers &amp; Reply Speed",
+    sk5Meta: "Claude Code · Antigravity · Gemini · Codex",
     foot3: "Adobe Creative Cloud · Microsoft Office · Paid Ads",
     cue3: "Capabilities &amp; Logistics",
     capKicker: "Operations",
@@ -508,7 +508,7 @@ const translations = {
     sk6Title: "مایکرۆسۆفت وۆرد و ئێکسڵ (Word & Excel)",
     sk6Meta: "بەڵگەنامە، خشتە و بودجە",
     sk5Title: "زیرەکی دەستکرد (AI)",
-    sk5Meta: "تێکستی ڕیکلام، دەنگ و خێرایی وەڵامدانەوە",
+    sk5Meta: "Claude Code · Antigravity · Gemini · Codex",
     foot3: "ئەدۆبی · مایکرۆسۆفت ئۆفیس · ڕیکلامی پارەدراو",
     cue3: "توانا و لۆجستیک",
     capKicker: "بەڕێوەبردن",
@@ -585,7 +585,7 @@ const translations = {
     sk6Title: "مايكروسوفت وورد وإكسل (Word & Excel)",
     sk6Meta: "العروض، التتبع والميزانيات",
     sk5Title: "أدوات الذكاء الاصطناعي (AI)",
-    sk5Meta: "نصوص الإعلانات، الصوت وسرعة الرد",
+    sk5Meta: "Claude Code · Antigravity · Gemini · Codex",
     foot3: "أدوبي كريتيف كلاود · مايكروسوفت أوفيس · الإعلانات الممولة",
     cue3: "القدرات واللوجستيك",
     capKicker: "العمليات",

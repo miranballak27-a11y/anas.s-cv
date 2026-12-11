@@ -1,6 +1,19 @@
 const htmlEl = document.documentElement;
 const langToggle = document.getElementById("langToggle");
 const erbilClock = document.getElementById("erbilClock");
+const scrollProgress = document.getElementById("scrollProgress");
+
+// Interactive Top Scroll Progress Line
+function updateScrollProgress() {
+  if (!scrollProgress) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+  scrollProgress.style.width = `${pct.toFixed(2)}%`;
+}
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress, { passive: true });
+updateScrollProgress();
 
 // Live Erbil clock
 function updateClock() {
@@ -63,33 +76,171 @@ filterTabs.forEach((tab) => {
   });
 });
 
-// Interactive Skill Rows
+// Rich Interactive Skill Inspector
 const skillDetails = {
   en: {
-    marketing: "Serving as Marketing Manager & Page Manager—running full social growth, paid ad campaigns, and direct customer support to turn DMs into bookings.",
-    ae: "Creating kinetic typography, animated promos, and social-first motion graphics for brand pages.",
-    pr: "Fast, high-retention commercial video editing, audio syncing, and color finishing for reels and ads.",
-    ps: "Designing high-converting ad visuals, social graphics, and thumbnails built for mobile feeds.",
-    ai: "Using modern AI tools every day to speed up content creation, ad concepts, and customer support."
+    marketing: {
+      badge: "Growth & Operations",
+      title: "Marketing Manager & Page Manager",
+      desc: "I run social pages from scratch—planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.",
+      bullets: [
+        "Set up and manage Facebook, Instagram, and TikTok paid ad campaigns.",
+        "Write clear ad copy and test creative hooks to lower cost per message.",
+        "Handle direct customer support and follow-ups so inquiries turn into sales."
+      ],
+      tags: ["Paid Ads", "Page Growth", "Customer Support"]
+    },
+    ae: {
+      badge: "Motion Design",
+      title: "Adobe After Effects",
+      desc: "I build eye-catching motion graphics and animated ads that stop people from scrolling.",
+      bullets: [
+        "Kinetic typography and clean animated captions in English, Kurdish, and Arabic.",
+        "Logo reveals, UI/app promo animations, and smooth 3D camera transitions.",
+        "Visual effects, glow, motion blur, and clean compositing for commercial reels."
+      ],
+      tags: ["Motion Graphics", "Kinetic Type", "Ad Hooks"]
+    },
+    pr: {
+      badge: "Video Editing",
+      title: "Adobe Premiere Pro",
+      desc: "Fast, clean video editing built for social reels, travel promos, and commercial ads.",
+      bullets: [
+        "Tight pacing, beat-synced cuts, and storytelling for 9:16 vertical and 16:9 videos.",
+        "Voiceover cleanup, SFX layering, and balanced music mixing.",
+        "Color correction, LUT grading, and sharp export settings for Instagram & TikTok."
+      ],
+      tags: ["Reels & Shorts", "Color & Audio", "Commercial Cuts"]
+    },
+    ps: {
+      badge: "Graphic Design",
+      title: "Adobe Photoshop",
+      desc: "Designing clean visuals, ad posters, and social media graphics that match the brand.",
+      bullets: [
+        "High-contrast promotional flyers, travel packages, and carousel posts.",
+        "Photo retouching, background cutouts, lighting fixes, and compositing.",
+        "Thumbnails and cover frames built to get clicks on mobile feeds."
+      ],
+      tags: ["Ad Posters", "Retouching", "Thumbnails"]
+    },
+    office: {
+      badge: "Office & Operations",
+      title: "Microsoft Word & Excel",
+      desc: "Organizing daily business numbers, client documents, and shipment records cleanly.",
+      bullets: [
+        "Microsoft Excel: booking trackers, ad spend & profit sheets, and China-to-Kurdistan shipment tables.",
+        "Microsoft Word: formatted travel itineraries, client proposals, invoices, and business letters.",
+        "Clear, structured reporting for day-to-day tourism and logistics operations."
+      ],
+      tags: ["Excel Sheets", "Word Docs", "Tracking & Budgets"]
+    },
+    ai: {
+      badge: "Practical Tooling",
+      title: "AI Tools & Workflows",
+      desc: "Using modern AI tools every day to work faster across ads, video production, and support.",
+      bullets: [
+        "Speeding up ad scriptwriting, campaign ideas, and multilingual copy.",
+        "Generating voiceovers, visual concepts, and quick edits for social content.",
+        "Automating repetitive tasks so more time goes to clients and strategy."
+      ],
+      tags: ["Ad Concepts", "Content Speed", "Automation"]
+    }
   },
   ckb: {
-    marketing: "وەکو بەڕێوەبەری بازاڕکردن و بەڕێوەبەری پەیج کاردەکەم—بەڕێوەبردنی گەشەی پەیج، کەمپینی ڕیکلامی پارەدراو و پاڵپشتی ڕاستەوخۆی کڕیاران بۆ گۆڕینی نامەکان بۆ داواکاری.",
-    ae: "دروستکردنی مۆشن گرافیک، تایتڵی جوڵاو و ڤیدیۆی ڕیکلامی پڕۆفیشناڵ بۆ پەیجەکانی سۆشیال میدیا.",
-    pr: "مۆنتاژکردنی خێرا و سەرنجڕاکێشی ڤیدیۆی بازرگانی، ڕێکخستنی دەنگ و ڕەنگ بۆ ڕیڵز و ڕیکلامەکان.",
-    ps: "دیزاینکردنی وێنەی ڕیکلامی، گرافیکی سۆشیال میدیا و پۆستەر بە شێوازێکی مۆدێرن.",
-    ai: "بەکارهێنانی ئامرازەکانی زیرەکی دەستکرد ڕۆژانە بۆ خێراکردنی بەرهەمهێنانی ناوەڕۆک، بیرۆکەی ڕیکلام و پاڵپشتی کڕیاران."
+    marketing: {
+      badge: "گەشەپێدان و بەڕێوەبردن",
+      title: "بەڕێوەبەری بازاڕکردن و بەڕێوەبەری پەیج",
+      desc: "پەیجەکان لە سفرەوە بەڕێوەدەبەم—پلاندانانی ناوەڕۆک، ڕیکلامی پارەدراو و وەڵامدانەوەی نامەکان تا دەبنە حجز.",
+      bullets: [
+        "دروستکردن و بەڕێوەبردنی کەمپینی ڕیکلامی پارەدراو لە فەیسبووک، ئینستاگرام و تیکتۆک.",
+        "نووسینی تێکستی ڕیکلام و تاقیکردنەوەی بیرۆکەی جیاواز بۆ کەمکردنەوەی تێچووی هەر نامەیەک.",
+        "پاڵپشتی ڕاستەوخۆی کڕیاران و بەدواداچوون بۆ ئەوەی پرسیارەکان ببنە فرۆشتن."
+      ],
+      tags: ["ڕیکلامی پارەدراو", "گەشەی پەیج", "پاڵپشتی کڕیاران"]
+    },
+    ae: {
+      badge: "مۆشن دیزاین",
+      title: "ئەدۆبی ئافتەر ئیفێکتس (After Effects)",
+      desc: "دروستکردنی مۆشن گرافیک و ڕیکلامی جوڵاوی سەرنجڕاکێش کە بینەر ڕادەگرێت.",
+      bullets: [
+        "تایتڵی جوڵاو و ژێرنووسی ڕێک بە زمانی کوردی، عەرەبی و ئینگلیزی.",
+        "ئەنیمەیشنی لۆگۆ، ڕیکلامی ئەپ و جوڵەی کامێرای ٣D.",
+        "ئیفێکتی بینراو، ڕووناکی و مۆشن بلەر بۆ ڤیدیۆی بازرگانی."
+      ],
+      tags: ["مۆشن گرافیک", "تایتڵی جوڵاو", "ڕیکلام"]
+    },
+    pr: {
+      badge: "مۆنتاژی ڤیدیۆ",
+      title: "ئەدۆبی پریمیەر پرۆ (Premiere Pro)",
+      desc: "مۆنتاژی خێرا و پاک بۆ ڕیڵز، ڤیدیۆی گەشتیاری و ڕیکلامە بازرگانییەکان.",
+      bullets: [
+        "ڕێکخستنی خێرایی بڕین و گونجاندن لەگەڵ ڕیتمی میوزیک بۆ ڤیدیۆی 9:16 و 16:9.",
+        "پاککردنەوەی دەنگ، دانانی ساوند ئیفێکت و میکسکردنی میوزیک.",
+        "ڕەنگکردن و ئێکسپۆرتکردنی کوالێتی بەرز بۆ ئینستاگرام و تیکتۆک."
+      ],
+      tags: ["ڕیڵز و شۆرتس", "ڕەنگ و دەنگ", "مۆنتاژی بازرگانی"]
+    },
+    ps: {
+      badge: "دیزاینی گرافیک",
+      title: "ئەدۆبی فۆتۆشۆپ (Photoshop)",
+      desc: "دیزاینکردنی وێنەی ڕیکلام، پۆستەر و گرافیکی سۆشیال میدیا بە ستایلێکی پرۆفیشناڵ.",
+      bullets: [
+        "پۆستەری ڕیکلام، پاکێجی گەشتیاری و پۆستی کارۆسێڵ بۆ سۆشیال میدیا.",
+        "دەستکاریکردنی وێنە، لابردنی باکگراوند و ڕێکخستنی ڕووناکی.",
+        "دروستکردنی تامبنێڵ و وێنەی سەرنجڕاکێش بۆ فیدی مۆبایل."
+      ],
+      tags: ["پۆستەری ڕیکلام", "دەستکاری وێنە", "دیزاینی پەیج"]
+    },
+    office: {
+      badge: "ئۆفیس و ڕێکخستن",
+      title: "مایکرۆسۆفت وۆرد و ئێکسڵ (Word & Excel)",
+      desc: "ڕێکخستنی حیساباتی ڕۆژانە، بەڵگەنامەی کڕیاران و تۆمارەکانی گواستنەوە.",
+      bullets: [
+        "Excel: خشتەی حجزەکان، بودجەی ڕیکلام و قازانج، و لیستی بارەکانی چین بۆ کوردستان.",
+        "Word: ئامادەکردنی بەرنامەی گەشت، ئۆفەرەکان، پسوڵە و نووسراوی فەرمی.",
+        "ڕێکخستنی داتا و ڕاپۆرتی ڕۆژانە بۆ کارەکانی گەشتیاری و لۆجستیک."
+      ],
+      tags: ["ئێکسڵ", "وۆرد", "بودجە و حیسابات"]
+    },
+    ai: {
+      badge: "ئامرازە مۆدێرنەکان",
+      title: "زیرەکی دەستکرد (AI)",
+      desc: "بەکارهێنانی ئامرازەکانی AI ڕۆژانە بۆ خێراکردنی کاری ڕیکلام، ناوەڕۆک و وەڵامدانەوە.",
+      bullets: [
+        "خێراکردنی نووسینی سکریپتی ڕیکلام و بیرۆکەی کەمپینەکان.",
+        "دروستکردنی دەنگ، بیرۆکەی وێنە و یارمەتیدان لە بەرهەمهێنانی ناوەڕۆک.",
+        "ڕێکخستنی کارە دووبارەکان بۆ ئەوەی کاتی زیاتر بۆ کڕیارەکان بمێنێتەوە."
+      ],
+      tags: ["بیرۆکەی ڕیکلام", "خێراکردنی کار", "زیرەکی دەستکرد"]
+    }
   }
 };
 
 let activeSkillKey = "marketing";
 const skillRows = document.querySelectorAll(".link-row[data-skill]");
 const detailBox = document.getElementById("skillDetail");
+const drawerBadge = document.getElementById("drawerBadge");
+const drawerTitle = document.getElementById("drawerTitle");
+const drawerDesc = document.getElementById("drawerDesc");
+const drawerList = document.getElementById("drawerList");
+const drawerTags = document.getElementById("drawerTags");
 
 function updateSkillDrawer() {
   const langKey = htmlEl.lang === "ckb" ? "ckb" : "en";
-  if (detailBox) {
-    detailBox.textContent = skillDetails[langKey][activeSkillKey];
+  const item = skillDetails[langKey][activeSkillKey];
+  if (!item) return;
+
+  detailBox?.classList.add("is-updating");
+  if (drawerBadge) drawerBadge.textContent = item.badge;
+  if (drawerTitle) drawerTitle.textContent = item.title;
+  if (drawerDesc) drawerDesc.textContent = item.desc;
+  if (drawerList) {
+    drawerList.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join("");
   }
+  if (drawerTags) {
+    drawerTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
+  }
+  setTimeout(() => detailBox?.classList.remove("is-updating"), 140);
 }
 
 skillRows.forEach((row) => {
@@ -162,9 +313,11 @@ const translations = {
     sk3Meta: "Video Editing & Commercial Reels",
     sk4Title: "Adobe Photoshop",
     sk4Meta: "Social Visuals & Brand Graphics",
-    sk5Title: "Applied AI Workflows",
-    sk5Meta: "AI Specialist · Content & Automation",
-    foot3: "Adobe Creative Cloud · Paid Ads · Applied AI",
+    sk6Title: "Microsoft Word & Excel",
+    sk6Meta: "Proposals, Tracking & Budgets",
+    sk5Title: "AI Tools & Workflows",
+    sk5Meta: "Faster Content, Ads & Support",
+    foot3: "Adobe Creative Cloud · Microsoft Office · Paid Ads",
     cue3: "Capabilities & Logistics",
     capKicker: "Operations",
     capTitle: 'How I <span class="grad-amber">Deliver</span>',
@@ -241,9 +394,11 @@ const translations = {
     sk3Meta: "مۆنتاژی ڤیدیۆ و ڕیڵزی بازرگانی",
     sk4Title: "ئەدۆبی فۆتۆشۆپ (Photoshop)",
     sk4Meta: "دیزاینی سۆشیال میدیا و گرافیک",
+    sk6Title: "مایکرۆسۆفت وۆرد و ئێکسڵ (Word & Excel)",
+    sk6Meta: "بەڵگەنامە، خشتە و بودجە",
     sk5Title: "شارەزایی لە زیرەکی دەستکرد (AI)",
-    sk5Meta: "پسپۆڕی AI · ناوەڕۆک و ئۆتۆمەیشن",
-    foot3: "ئەدۆبی · ڕیکلامی پارەدراو · زیرەکی دەستکرد",
+    sk5Meta: "خێراکردنی ناوەڕۆک، ڕیکلام و پاڵپشتی",
+    foot3: "ئەدۆبی · مایکرۆسۆفت ئۆفیس · ڕیکلامی پارەدراو",
     cue3: "توانا و لۆجستیک",
     capKicker: "بەڕێوەبردن",
     capTitle: 'چۆن <span class="grad-amber">کاردەکەم</span>',
@@ -296,5 +451,4 @@ langToggle?.addEventListener("click", () => {
   applyLanguage(next);
 });
 
-// Initialize default English skill drawer
 updateSkillDrawer();

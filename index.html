@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
+  <div class="scroll-progress no-print" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <svg class="bg-circuit" viewBox="0 0 1200 1200" fill="none" aria-hidden="true">
@@ -200,20 +201,42 @@
             <span class="row-chev">›</span>
           </button>
 
+          <button class="link-row" type="button" data-skill="office">
+            <div class="row-main">
+              <span class="row-title" data-i18n="sk6Title">Microsoft Word &amp; Excel</span>
+              <span class="row-meta" data-i18n="sk6Meta">Proposals, Tracking &amp; Budgets</span>
+            </div>
+            <span class="row-chev">›</span>
+          </button>
+
           <button class="link-row" type="button" data-skill="ai">
             <div class="row-main">
-              <span class="row-title" data-i18n="sk5Title">Applied AI Workflows</span>
-              <span class="row-meta" data-i18n="sk5Meta">AI Specialist · Content &amp; Automation</span>
+              <span class="row-title" data-i18n="sk5Title">AI Tools &amp; Workflows</span>
+              <span class="row-meta" data-i18n="sk5Meta">Faster Content, Ads &amp; Support</span>
             </div>
             <span class="row-chev">›</span>
           </button>
         </div>
 
-        <div class="detail-drawer" id="skillDetail" data-i18n="sk1Detail">
-          Serving as Marketing Manager &amp; Page Manager—running full social growth, paid ad campaigns, and direct customer support to turn DMs into bookings.
+        <div class="detail-drawer" id="skillDetail">
+          <div class="drawer-head">
+            <span class="drawer-badge" id="drawerBadge">Growth &amp; Operations</span>
+            <h3 id="drawerTitle">Marketing Manager &amp; Page Manager</h3>
+          </div>
+          <p class="drawer-desc" id="drawerDesc">
+            I run social pages from scratch—planning content, launching paid ads, and replying to every DM and comment until it becomes a booking.
+          </p>
+          <ul class="drawer-list" id="drawerList">
+            <li>Set up and optimize Facebook, Instagram, and TikTok ad campaigns.</li>
+            <li>Write clear ad copy and test hooks to lower cost per message.</li>
+            <li>Handle customer support directly so leads don't go cold.</li>
+          </ul>
+          <div class="drawer-tags" id="drawerTags">
+            <span>Paid Ads</span><span>Page Growth</span><span>Customer Support</span>
+          </div>
         </div>
 
-        <div class="card-foot" data-i18n="foot3">Adobe Creative Cloud · Paid Ads · Applied AI</div>
+        <div class="card-foot" data-i18n="foot3">Adobe Creative Cloud · Microsoft Office · Paid Ads</div>
       </div>
     </section>
 
@@ -329,6 +352,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

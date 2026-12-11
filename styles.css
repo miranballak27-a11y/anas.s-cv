@@ -78,6 +78,19 @@ html[lang="ckb"] body {
   opacity: 0.45;
 }
 
+/* Interactive Top Scroll Progress Line */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--cyan), var(--blue), var(--gold-bright));
+  box-shadow: 0 0 12px rgba(63, 232, 214, 0.7);
+  transition: width 0.08s linear;
+}
+
 /* Floating Top Control Bar */
 .floating-bar {
   position: fixed;
@@ -566,13 +579,76 @@ h2 { font-size: 23px; font-weight: 800; }
 html[dir="rtl"] .link-row:hover .row-chev, html[dir="rtl"] .link-row.active .row-chev { transform: translateX(-3px); }
 
 .detail-drawer {
-  padding: 13px 15px;
-  border-radius: 14px;
+  padding: 18px 16px;
+  border-radius: 16px;
   background: rgba(63, 232, 214, 0.06);
-  border: 1px solid rgba(63, 232, 214, 0.25);
-  font-size: 12.5px;
+  border: 1px solid rgba(63, 232, 214, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.detail-drawer.is-updating {
+  transform: scale(0.985);
+}
+
+.drawer-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-badge {
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(168, 154, 245, 0.16);
+  color: var(--violet);
+  border: 1px solid rgba(168, 154, 245, 0.35);
+}
+
+.detail-drawer h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.drawer-desc {
+  font-size: 12.8px;
   color: var(--cyan-soft);
   line-height: 1.55;
+}
+
+.drawer-list {
+  padding-inline-start: 18px;
+  font-size: 12.2px;
+  color: var(--text-1);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.drawer-tags span {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(63, 232, 214, 0.1);
+  color: var(--cyan-soft);
+  border: 1px solid rgba(63, 232, 214, 0.25);
 }
 
 /* Accordions */

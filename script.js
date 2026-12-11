@@ -265,10 +265,20 @@ const skillDetails = {
   }
 };
 
+const skillIcons = {
+  marketing: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#0B1F24" stroke="#3FE8D6" stroke-opacity="0.4" stroke-width="1.2"/><path d="M9 15.5H12.5L20.5 11V23L12.5 18.5H9C8.17 18.5 7.5 17.83 7.5 17C7.5 16.17 8.17 15.5 9 15.5Z" stroke="#3FE8D6" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.5 18.5L14 23.5" stroke="#3FE8D6" stroke-width="1.7" stroke-linecap="round"/><path d="M23.5 13.5C24.8 14.5 25.5 15.7 25.5 17C25.5 18.3 24.8 19.5 23.5 20.5" stroke="#8FF5E8" stroke-width="1.7" stroke-linecap="round"/><path d="M26 11.2C27.8 12.7 28.8 14.8 28.8 17C28.8 19.2 27.8 21.3 26 22.8" stroke="#3FE8D6" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  ae: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#00005B" stroke="#9999FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#9999FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Ae</text></svg>`,
+  pr: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#00005B" stroke="#9999FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#9999FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Pr</text></svg>`,
+  ps: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#001E36" stroke="#31A8FF" stroke-opacity="0.45" stroke-width="1.2"/><text x="17" y="22" text-anchor="middle" fill="#31A8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4">Ps</text></svg>`,
+  office: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="20" height="20" rx="5" fill="#185ABD"/><text x="11" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">W</text><rect x="13" y="12" width="20" height="20" rx="5" fill="#107C41" stroke="#0A0F18" stroke-width="1.6"/><text x="23" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">X</text></svg>`,
+  ai: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="#131126" stroke="#A89AF5" stroke-opacity="0.45" stroke-width="1.2"/><path d="M17 7.5L19.1 14.9L26.5 17L19.1 19.1L17 26.5L14.9 19.1L7.5 17L14.9 14.9L17 7.5Z" fill="#A89AF5" fill-opacity="0.22" stroke="#A89AF5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24.5" cy="9.5" r="1.7" fill="#3FE8D6"/><circle cx="9.5" cy="24.5" r="1.4" fill="#3FE8D6" fill-opacity="0.75"/></svg>`
+};
+
 let activeSkillKey = "marketing";
 const skillRows = document.querySelectorAll(".link-row[data-skill]");
 const detailBox = document.getElementById("skillDetail");
 const drawerBadge = document.getElementById("drawerBadge");
+const drawerIcon = document.getElementById("drawerIcon");
 const drawerTitle = document.getElementById("drawerTitle");
 const drawerDesc = document.getElementById("drawerDesc");
 const drawerList = document.getElementById("drawerList");
@@ -281,6 +291,7 @@ function updateSkillDrawer() {
 
   detailBox?.classList.add("is-updating");
   if (drawerBadge) drawerBadge.textContent = item.badge;
+  if (drawerIcon) drawerIcon.innerHTML = skillIcons[activeSkillKey] || "";
   if (drawerTitle) drawerTitle.textContent = item.title;
   if (drawerDesc) drawerDesc.textContent = item.desc;
   if (drawerList) {

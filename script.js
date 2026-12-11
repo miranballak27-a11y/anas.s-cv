@@ -386,7 +386,7 @@ const translations = {
     printBtn: "Print PDF",
     locationPill: "Erbil, Iraq",
     heroName: 'Anas Heewa <span class="grad-cyan">Mahmoud</span>',
-    heroLead: 'Founder of <strong class="gold-text">Gala Tourism</strong><br />Marketing &amp; Page Manager · Customer Support',
+    heroLead: 'Founder of <strong class="gold-text">Gala Tourism</strong>',
     heroBio: "In Erbil's tourism sector since 2023. I run Gala Tourism end to end: Meta &amp; TikTok ad campaigns, motion reels, trip bookings, and direct client support, alongside commercial freight sourcing from China to the Kurdistan Region.",
     callBtn: "Call +964 751 781 9424",
     emailBtn: 'Email · <span dir="ltr">anasheewa@gmail.com</span>',
@@ -463,7 +463,7 @@ const translations = {
     printBtn: "چاپکردنی PDF",
     locationPill: "هەولێر، عێراق",
     heroName: 'ئەنەس هیوا <span class="grad-cyan">مەحمود</span>',
-    heroLead: 'دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong><br />بەڕێوەبەری بازاڕکردن و پەیج · پاڵپشتی کڕیاران',
+    heroLead: 'دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong>',
     heroBio: "لە ساڵی ٢٠٢٣ەوە لە کەرتی گەشتیاریی هەولێر کاردەکەم. گەلا تووریزم بە شێوەیەکی سەربەخۆ بەڕێوەدەبەم: کەمپینی ڕیکلامی فەیسبووک و تیکتۆک، مۆشن گرافیک، ڕێکخستنی گەشت و وەڵامدانەوەی ڕاستەوخۆی گەشتیاران، لەگەڵ هاوردەکردنی کاڵا لە چینەوە بۆ هەرێمی کوردستان.",
     callBtn: 'پەیوەندی: <span dir="ltr">+964 751 781 9424</span>',
     emailBtn: 'ئیمەیڵ · <span dir="ltr">anasheewa@gmail.com</span>',
@@ -540,7 +540,7 @@ const translations = {
     printBtn: "طباعة PDF",
     locationPill: "أربيل، العراق",
     heroName: 'أنس هيوا <span class="grad-cyan">محمود</span>',
-    heroLead: 'مؤسس <strong class="gold-text">غالا للسياحة (Gala Tourism)</strong><br />مدير تسويق وصفحات · دعم العملاء',
+    heroLead: 'مؤسس <strong class="gold-text">غالا للسياحة (Gala Tourism)</strong>',
     heroBio: "أعمل في قطاع السياحة في أربيل منذ عام 2023. أدير شركة غالا للسياحة بشكل مستقل: حملات إعلانات ميتا وتيك توك، فيديوهات الموشن، تنظيم الرحلات وحجوزاتها، والدعم المباشر للعملاء، إلى جانب استيراد البضائع والشحن التجاري من الصين إلى إقليم كردستان.",
     callBtn: 'اتصال: <span dir="ltr">+964 751 781 9424</span>',
     emailBtn: 'البريد الإلكتروني · <span dir="ltr">anasheewa@gmail.com</span>',
@@ -615,6 +615,71 @@ const translations = {
   }
 };
 
+const typedRoles = {
+  en: ["Marketing Manager", "Page Manager", "Customer Support", "Motion Designer", "Paid Ads Specialist"],
+  ckb: ["بەڕێوەبەری بازاڕکردن", "بەڕێوەبەری پەیج", "پاڵپشتی کڕیاران", "دیزاینەری مۆشن", "ڕیکلامی پارەدراو"],
+  ar: ["مدير التسويق", "مدير الصفحات", "دعم العملاء", "مصمم موشن جرافيك", "أخصائي الإعلانات"]
+};
+
+const typedRoleEl = document.getElementById("typedRole");
+const typedLineEl = typedRoleEl?.closest(".lead-typed-line");
+let typeTimer = null;
+let typeSessionId = 0;
+
+function startTypewriter(lang) {
+  typeSessionId += 1;
+  if (typeTimer) {
+    clearTimeout(typeTimer);
+    typeTimer = null;
+  }
+  if (!typedRoleEl) return;
+
+  const validLang = typedRoles[lang] ? lang : "en";
+  const roles = typedRoles[validLang];
+  const isRtl = validLang === "ckb" || validLang === "ar";
+  if (typedLineEl) typedLineEl.setAttribute("dir", isRtl ? "rtl" : "ltr");
+
+  if (prefersReducedMotion.matches) {
+    typedRoleEl.textContent = roles.join(" · ");
+    return;
+  }
+
+  let roleIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const session = typeSessionId;
+
+  const tick = () => {
+    if (session !== typeSessionId) return;
+    const current = roles[roleIndex];
+
+    if (!isDeleting) {
+      charIndex += 1;
+      typedRoleEl.textContent = current.slice(0, charIndex);
+      if (charIndex >= current.length) {
+        isDeleting = true;
+        typeTimer = setTimeout(tick, 1400);
+        return;
+      }
+      typeTimer = setTimeout(tick, 65);
+      return;
+    }
+
+    charIndex -= 1;
+    typedRoleEl.textContent = current.slice(0, charIndex);
+    if (charIndex <= 0) {
+      isDeleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      typeTimer = setTimeout(tick, 220);
+      return;
+    }
+    typeTimer = setTimeout(tick, 35);
+  };
+
+  typedRoleEl.textContent = "";
+  typeTimer = setTimeout(tick, 240);
+}
+
 let langFadeTimer = null;
 let avatarTimer = null;
 
@@ -666,6 +731,7 @@ function applyLanguage(lang, animate = true) {
       }
     });
     renderSkillCards();
+    startTypewriter(validLang);
     updateClock();
     positionLangPill(shouldAnimate);
   };
@@ -708,3 +774,7 @@ document.fonts?.ready?.then(() => positionLangPill(false));
 positionLangPill(false);
 
 renderSkillCards();
+startTypewriter(htmlEl.lang || "en");
+prefersReducedMotion.addEventListener?.("change", () => {
+  startTypewriter(htmlEl.lang || "en");
+});

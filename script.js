@@ -548,7 +548,11 @@ const translations = {
     pdfTitle: "Print / Save CV as PDF",
     pdfSub: "Saves an A4 print-ready version directly from your browser.",
     pdfBtn: "Print / Save PDF File",
-    foot5: "Anas Heewa Mahmoud · Erbil, Iraqi Kurdistan"
+    foot5: "Anas Heewa Mahmoud · Erbil, Iraqi Kurdistan",
+    cue5: "Kurdistan",
+    kurdKicker: "Homeland",
+    kurdTitle: 'Kurdistan <span class="grad-gold">Flag</span>',
+    kurdFoot: "Erbil · Choman · Iraqi Kurdistan"
   },
   ckb: {
     printBtn: "چاپکردنی PDF",
@@ -633,7 +637,11 @@ const translations = {
     pdfTitle: "چاپکردن / پاشەکەوتکردنی CV وەک PDF",
     pdfSub: "نوسخەیەکی ئامادەی چاپ بە قەبارەی A4 ڕاستەوخۆ لە وێبگەڕەکەتەوە پاشەکەوت دەکات.",
     pdfBtn: "چاپکردن / دابەزاندنی PDF",
-    foot5: "ئەنەس هیوا مەحمود · هەولێر، کوردستانی عێراق"
+    foot5: "ئەنەس هیوا مەحمود · هەولێر، کوردستانی عێراق",
+    cue5: "کوردستان",
+    kurdKicker: "نیشتمان",
+    kurdTitle: 'ئاڵای <span class="grad-gold">کوردستان</span>',
+    kurdFoot: "هەولێر · چۆمان · کوردستانی عێراق"
   },
   ar: {
     printBtn: "طباعة PDF",
@@ -718,7 +726,11 @@ const translations = {
     pdfTitle: "طباعة / حفظ السيرة الذاتية كـ PDF",
     pdfSub: "يحفظ نسخة جاهزة للطباعة بمقاس A4 مباشرة من متصفحك.",
     pdfBtn: "طباعة / حفظ ملف PDF",
-    foot5: "أنس هيوا محمود · أربيل، كردستان العراق"
+    foot5: "أنس هيوا محمود · أربيل، كردستان العراق",
+    cue5: "كردستان",
+    kurdKicker: "الوطن",
+    kurdTitle: 'علم <span class="grad-gold">كردستان</span>',
+    kurdFoot: "أربيل · جومان · كردستان العراق"
   }
 };
 
@@ -896,3 +908,105 @@ startTypewriter(htmlEl.lang || "en");
 prefersReducedMotion.addEventListener?.("change", () => {
   startTypewriter(htmlEl.lang || "en");
 });
+
+// 60fps Waving Kurdistan Flag Renderer
+function initKurdistanFlag() {
+  const canvas = document.getElementById("kurdistanFlag");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const W = canvas.width;
+  const H = canvas.height;
+  const flagW = 640;
+  const flagH = 360;
+  const padX = (W - flagW) / 2;
+  const padY = (H - flagH) / 2;
+
+  const off = document.createElement("canvas");
+  off.width = flagW;
+  off.height = flagH;
+  const octx = off.getContext("2d");
+
+  const stripeH = flagH / 3;
+  octx.fillStyle = "#ED2024";
+  octx.fillRect(0, 0, flagW, stripeH);
+  octx.fillStyle = "#FFFFFF";
+  octx.fillRect(0, stripeH, flagW, stripeH);
+  octx.fillStyle = "#278E43";
+  octx.fillRect(0, stripeH * 2, flagW, stripeH);
+
+  const cx = flagW / 2;
+  const cy = flagH / 2;
+  const rays = 21;
+  const outerR = flagH * 0.24;
+  const innerR = flagH * 0.115;
+
+  octx.fillStyle = "#FEBD11";
+  octx.beginPath();
+  for (let i = 0; i < rays * 2; i++) {
+    const angle = (i * Math.PI) / rays - Math.PI / 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    const px = cx + Math.cos(angle) * r;
+    const py = cy + Math.sin(angle) * r;
+    if (i === 0) octx.moveTo(px, py);
+    else octx.lineTo(px, py);
+  }
+  octx.closePath();
+  octx.fill();
+
+  octx.beginPath();
+  octx.arc(cx, cy, innerR * 0.96, 0, Math.PI * 2);
+  octx.fill();
+
+  let startTime = null;
+  function renderFrame(ts) {
+    if (!startTime) startTime = ts;
+    const t = prefersReducedMotion.matches ? 0 : (ts - startTime) * 0.0028;
+
+    ctx.clearRect(0, 0, W, H);
+
+    const poleGrad = ctx.createLinearGradient(padX - 10, 0, padX - 2, 0);
+    poleGrad.addColorStop(0, "rgba(255,255,255,0.22)");
+    poleGrad.addColorStop(0.5, "rgba(255,255,255,0.7)");
+    poleGrad.addColorStop(1, "rgba(255,255,255,0.18)");
+    ctx.fillStyle = poleGrad;
+    ctx.beginPath();
+    ctx.roundRect(padX - 8, padY - 12, 6, flagH + 34, 3);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffd60a";
+    ctx.beginPath();
+    ctx.arc(padX - 5, padY - 15, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    const slices = 160;
+    const sliceW = flagW / slices;
+    for (let i = 0; i < slices; i++) {
+      const u = i / slices;
+      const sx = u * flagW;
+      const amp = 4 + u * 16;
+      const wave1 = Math.sin(u * 6.5 - t * 1.45);
+      const wave2 = Math.sin(u * 12.0 - t * 2.1) * 0.25;
+      const dy = (wave1 + wave2) * amp;
+      const slope = Math.cos(u * 6.5 - t * 1.45);
+
+      ctx.drawImage(off, sx, 0, sliceW + 1, flagH, padX + sx, padY + dy, sliceW + 1, flagH);
+
+      if (slope > 0) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${(slope * 0.13 * (0.3 + u * 0.7)).toFixed(3)})`;
+        ctx.fillRect(padX + sx, padY + dy, sliceW + 1, flagH);
+      } else {
+        ctx.fillStyle = `rgba(0, 0, 0, ${(-slope * 0.22 * (0.3 + u * 0.7)).toFixed(3)})`;
+        ctx.fillRect(padX + sx, padY + dy, sliceW + 1, flagH);
+      }
+    }
+
+    if (!prefersReducedMotion.matches) {
+      requestAnimationFrame(renderFrame);
+    }
+  }
+
+  requestAnimationFrame(renderFrame);
+}
+initKurdistanFlag();

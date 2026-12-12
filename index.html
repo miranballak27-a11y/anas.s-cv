@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <div class="scroll-progress no-print" id="scrollProgress" aria-hidden="true"></div>
@@ -503,8 +503,28 @@
         <div class="card-foot" data-i18n="foot5">Anas Heewa Mahmoud · Erbil, Iraqi Kurdistan</div>
       </div>
     </section>
+
+    <div class="scroll-cue no-print">
+      <span class="cue-text" data-i18n="cue5">Kurdistan</span>
+      <span class="cue-line"></span>
+      <a class="cue-arrow" href="#card-kurdistan" aria-label="Scroll to Kurdistan flag">↓</a>
+    </div>
+
+    <!-- CARD 6: Waving Kurdistan Flag -->
+    <section id="card-kurdistan" class="card-wrap reveal no-print">
+      <div class="card-inner">
+        <div class="card-head">
+          <span class="kicker-pill gold" data-i18n="kurdKicker">Homeland</span>
+          <h2 data-i18n="kurdTitle">Kurdistan <span class="grad-gold">Flag</span></h2>
+        </div>
+        <div class="flag-stage">
+          <canvas id="kurdistanFlag" width="760" height="440" aria-label="Waving Flag of Kurdistan"></canvas>
+        </div>
+        <div class="card-foot" data-i18n="kurdFoot">Erbil · Choman · Iraqi Kurdistan</div>
+      </div>
+    </section>
   </main>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>

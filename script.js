@@ -788,6 +788,7 @@ function startTypewriter(lang) {
 }
 
 let langFadeTimer = null;
+let langEnterTimer = null;
 let avatarTimer = null;
 
 function positionLangPill(animate = true) {
@@ -850,8 +851,10 @@ function applyLanguage(lang, animate = true) {
   }
 
   if (langFadeTimer) clearTimeout(langFadeTimer);
+  if (langEnterTimer) clearTimeout(langEnterTimer);
   if (avatarTimer) clearTimeout(avatarTimer);
 
+  stageEl?.classList.remove("is-lang-entering");
   stageEl?.classList.add("is-lang-fading");
 
   if (avatarRing) {
@@ -866,7 +869,14 @@ function applyLanguage(lang, animate = true) {
   langFadeTimer = setTimeout(() => {
     swapContent();
     stageEl?.classList.remove("is-lang-fading");
-  }, 160);
+    if (stageEl) {
+      void stageEl.offsetWidth;
+      stageEl.classList.add("is-lang-entering");
+      langEnterTimer = setTimeout(() => {
+        stageEl.classList.remove("is-lang-entering");
+      }, 640);
+    }
+  }, 180);
 }
 
 langButtons.forEach((btn) => {

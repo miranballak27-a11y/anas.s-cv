@@ -123,6 +123,10 @@ html[lang="ar"] body {
 }
 
 .live-clock {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -132,12 +136,14 @@ html[lang="ar"] body {
 }
 
 .bar-actions {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .lang-switch {
+  flex-shrink: 0;
   position: relative;
   direction: ltr;
   display: inline-flex;
@@ -203,10 +209,15 @@ html[lang="ar"] body {
 }
 
 .bar-btn {
+  flex-shrink: 0;
+  width: 86px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
   cursor: pointer;
@@ -305,7 +316,7 @@ html[lang="ar"] body {
   position: relative;
   z-index: 1;
   background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
-  border-radius: 15px;
+  border-radius: 25px;
   padding: 28px 22px 22px;
   display: flex;
   flex-direction: column;
@@ -313,13 +324,42 @@ html[lang="ar"] body {
 }
 
 .stage [data-i18n],
-.stage .skill-body-inner {
-  transition: opacity 0.2s ease;
+.stage .skill-body-inner,
+.stage .job-timer {
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
 }
 
 .stage.is-lang-fading [data-i18n],
-.stage.is-lang-fading .skill-body-inner {
+.stage.is-lang-fading .skill-body-inner,
+.stage.is-lang-fading .job-timer {
   opacity: 0;
+  transform: translateY(5px) scale(0.992);
+  filter: blur(4px);
+}
+
+.stage.is-lang-entering .card-wrap {
+  animation: langSectionIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stage.is-lang-entering .card-wrap:nth-of-type(2) { animation-delay: 40ms; }
+.stage.is-lang-entering .card-wrap:nth-of-type(3) { animation-delay: 80ms; }
+.stage.is-lang-entering .card-wrap:nth-of-type(4) { animation-delay: 120ms; }
+.stage.is-lang-entering .card-wrap:nth-of-type(5) { animation-delay: 160ms; }
+
+@keyframes langSectionIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(10px) scale(0.99);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 
 .card-head {

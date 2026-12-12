@@ -144,11 +144,14 @@ function updateJobTimers() {
     box.setAttribute("dir", isRtl ? "rtl" : "ltr");
     if (labelEl) labelEl.textContent = t.label;
     if (valEl) {
-      const parts = [];
-      if (diff.years > 0) parts.push(`${diff.years}${t.y}`);
-      parts.push(`${diff.months}${t.m}`, `${diff.days}${t.d}`);
-      const hms = `${pad2(diff.hours)}:${pad2(diff.minutes)}:${pad2(diff.seconds)}`;
-      valEl.textContent = `${parts.join(" ")} · ${hms}`;
+      const chips = [];
+      if (diff.years > 0) chips.push(`<span class="jt-chip"><strong>${diff.years}</strong>${t.y}</span>`);
+      chips.push(
+        `<span class="jt-chip"><strong>${diff.months}</strong>${t.m}</span>`,
+        `<span class="jt-chip"><strong>${diff.days}</strong>${t.d}</span>`
+      );
+      const hms = `<span class="jt-hms" dir="ltr">${pad2(diff.hours)}:${pad2(diff.minutes)}:<span class="jt-sec">${pad2(diff.seconds)}</span></span>`;
+      valEl.innerHTML = `${chips.join("")}${hms}`;
     }
   });
 }

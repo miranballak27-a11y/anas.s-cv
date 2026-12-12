@@ -874,9 +874,9 @@ function applyLanguage(lang, animate = true) {
       stageEl.classList.add("is-lang-entering");
       langEnterTimer = setTimeout(() => {
         stageEl.classList.remove("is-lang-entering");
-      }, 640);
+      }, 700);
     }
-  }, 180);
+  }, 240);
 }
 
 langButtons.forEach((btn) => {

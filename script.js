@@ -467,10 +467,10 @@ document.querySelectorAll(".accordion-item .acc-head").forEach((head) => {
 const translations = {
   en: {
     printBtn: "Print PDF",
-    locationPill: "Erbil, Iraq",
+    locationPill: "Erbil, Iraqi Kurdistan",
     heroName: 'Anas Heewa <span class="grad-cyan">Mahmoud</span>',
     heroLead: 'Founder of <strong class="gold-text">Gala Tourism</strong>',
-    heroBio: "I'm Anas Heewa Mahmoud from Erbil, Iraq. I'm an entrepreneur who speaks Kurdish and English fluently along with Iraqi Arabic, and I run Gala Tourism. Feel free to reach me directly by phone or email.",
+    heroBio: "I'm Anas Heewa Mahmoud from Erbil, Iraqi Kurdistan. I'm an entrepreneur who speaks Kurdish and English fluently along with Iraqi Arabic, and I run Gala Tourism. Feel free to reach me directly by phone or email.",
     callBtn: "Call +964 751 781 9424",
     emailBtn: 'Email · <span dir="ltr">anasheewa@gmail.com</span>',
     foot1: "Kurdish · English · Arabic · Direct Calls &amp; Email",
@@ -548,14 +548,14 @@ const translations = {
     pdfTitle: "Print / Save CV as PDF",
     pdfSub: "Saves an A4 print-ready version directly from your browser.",
     pdfBtn: "Print / Save PDF File",
-    foot5: "Anas Heewa Mahmoud · Erbil, Iraq"
+    foot5: "Anas Heewa Mahmoud · Erbil, Iraqi Kurdistan"
   },
   ckb: {
     printBtn: "چاپکردنی PDF",
-    locationPill: "هەولێر، عێراق",
+    locationPill: "هەولێر، کوردستانی عێراق",
     heroName: 'ئەنەس هیوا <span class="grad-cyan">مەحمود</span>',
     heroLead: 'دامەزرێنەری <strong class="gold-text">گەلا تووریزم</strong>',
-    heroBio: "من ئەنەس هیوا مەحمودم لە هەولێر، عێراق. وەک خاوەنکارێک بە ڕەوانی بە کوردی و ئینگلیزی و هەروەها عەرەبی عێراقی قسە دەکەم و گەلا تووریزم بەڕێوەدەبەم. دەتوانن ڕاستەوخۆ لە ڕێگەی تەلەفۆن یان ئیمەیڵەوە پەیوەندیم پێوە بکەن.",
+    heroBio: "من ئەنەس هیوا مەحمودم لە هەولێر، کوردستانی عێراق. وەک خاوەنکارێک بە ڕەوانی بە کوردی و ئینگلیزی و هەروەها عەرەبی عێراقی قسە دەکەم و گەلا تووریزم بەڕێوەدەبەم. دەتوانن ڕاستەوخۆ لە ڕێگەی تەلەفۆن یان ئیمەیڵەوە پەیوەندیم پێوە بکەن.",
     callBtn: 'پەیوەندی: <span dir="ltr">+964 751 781 9424</span>',
     emailBtn: 'ئیمەیڵ · <span dir="ltr">anasheewa@gmail.com</span>',
     foot1: "کوردی · ئینگلیزی · عەرەبی · پەیوەندی ڕاستەوخۆ و ئیمەیڵ",
@@ -633,14 +633,14 @@ const translations = {
     pdfTitle: "چاپکردن / پاشەکەوتکردنی CV وەک PDF",
     pdfSub: "نوسخەیەکی ئامادەی چاپ بە قەبارەی A4 ڕاستەوخۆ لە وێبگەڕەکەتەوە پاشەکەوت دەکات.",
     pdfBtn: "چاپکردن / دابەزاندنی PDF",
-    foot5: "ئەنەس هیوا مەحمود · هەولێر، عێراق"
+    foot5: "ئەنەس هیوا مەحمود · هەولێر، کوردستانی عێراق"
   },
   ar: {
     printBtn: "طباعة PDF",
-    locationPill: "أربيل، العراق",
+    locationPill: "أربيل، كردستان العراق",
     heroName: 'أنس هيوا <span class="grad-cyan">محمود</span>',
     heroLead: 'مؤسس <strong class="gold-text">غالا للسياحة (Gala Tourism)</strong>',
-    heroBio: "أنا أنس هيوا محمود من أربيل، العراق. رائد أعمال أتحدث الكردية والإنجليزية بطلاقة إلى جانب العربية العراقية، وأدير شركة غالا للسياحة. يسعدني تواصلكم المباشر معي عبر الهاتف أو البريد الإلكتروني.",
+    heroBio: "أنا أنس هيوا محمود من أربيل، كردستان العراق. رائد أعمال أتحدث الكردية والإنجليزية بطلاقة إلى جانب العربية العراقية، وأدير شركة غالا للسياحة. يسعدني تواصلكم المباشر معي عبر الهاتف أو البريد الإلكتروني.",
     callBtn: 'اتصال: <span dir="ltr">+964 751 781 9424</span>',
     emailBtn: 'البريد الإلكتروني · <span dir="ltr">anasheewa@gmail.com</span>',
     foot1: "الكردية · الإنجليزية · العربية · متاح للاتصال المباشر والبريد الإلكتروني",
@@ -718,7 +718,7 @@ const translations = {
     pdfTitle: "طباعة / حفظ السيرة الذاتية كـ PDF",
     pdfSub: "يحفظ نسخة جاهزة للطباعة بمقاس A4 مباشرة من متصفحك.",
     pdfBtn: "طباعة / حفظ ملف PDF",
-    foot5: "أنس هيوا محمود · أربيل، العراق"
+    foot5: "أنس هيوا محمود · أربيل، كردستان العراق"
   }
 };
 

@@ -604,13 +604,16 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 .cta-btn:active { transform: scale(0.97); }
 
 .cta-cyan {
-  background: var(--cyan);
+  background: linear-gradient(180deg, #2b97ff 0%, #0a84ff 55%, #006be6 100%);
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(var(--cyan-rgb), 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    0 12px 30px rgba(var(--cyan-rgb), 0.36);
 }
 
 .cta-cyan:hover {
-  background: #2094ff;
+  background: linear-gradient(180deg, #3ea2ff 0%, #1a8dff 55%, #0a78f0 100%);
 }
 
 .cta-gold {
@@ -630,8 +633,13 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
   min-height: 44px;
   padding: 11px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.28);
   color: var(--text-1);
   font-size: 13px;
   font-weight: 600;
@@ -743,10 +751,15 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 .tier-box {
   position: relative;
   padding: 16px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--line);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tier-box.is-hidden { display: none; }
@@ -935,9 +948,14 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 
 .skill-card {
   width: 100%;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px rgba(0, 0, 0, 0.28);
   color: var(--text-1);
   transition:
     border-color 0.24s ease,
@@ -1107,9 +1125,14 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 .accordion-item {
   width: 100%;
   padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px rgba(0, 0, 0, 0.28);
   color: var(--text-1);
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
@@ -1161,9 +1184,12 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 
 .lang-box {
   padding: 11px 8px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1186,9 +1212,12 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   text-decoration: none;
   color: var(--text-1);
   transition: border-color 0.18s ease, background-color 0.18s ease;
@@ -1204,9 +1233,12 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 
 .pdf-section {
   padding: 16px;
-  border-radius: 10px;
-  background: rgba(63, 232, 214, 0.05);
-  border: 1px solid rgba(63, 232, 214, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(10, 132, 255, 0.14), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(100, 210, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
   display: flex;
   flex-direction: column;
   gap: 12px;

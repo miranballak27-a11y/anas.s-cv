@@ -81,6 +81,80 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 30000);
 
+// Live job tenure timers (years, months, days, HH:MM:SS)
+const timerStrings = {
+  en: { label: "Live in field", y: "y", m: "m", d: "d" },
+  ckb: { label: "ماوەی کارکردن", y: "س", m: "م", d: "ڕ" },
+  ar: { label: "مدة العمل", y: "س", m: "ش", d: "ي" }
+};
+
+function computeCalendarDiff(startDate, nowDate) {
+  if (nowDate <= startDate) {
+    return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+  let years = nowDate.getFullYear() - startDate.getFullYear();
+  let months = nowDate.getMonth() - startDate.getMonth();
+  let days = nowDate.getDate() - startDate.getDate();
+  let hours = nowDate.getHours() - startDate.getHours();
+  let minutes = nowDate.getMinutes() - startDate.getMinutes();
+  let seconds = nowDate.getSeconds() - startDate.getSeconds();
+
+  if (seconds < 0) {
+    seconds += 60;
+    minutes -= 1;
+  }
+  if (minutes < 0) {
+    minutes += 60;
+    hours -= 1;
+  }
+  if (hours < 0) {
+    hours += 24;
+    days -= 1;
+  }
+  if (days < 0) {
+    const prevMonthDays = new Date(nowDate.getFullYear(), nowDate.getMonth(), 0).getDate();
+    days += prevMonthDays;
+    months -= 1;
+  }
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
+  return { years, months, days, hours, minutes, seconds };
+}
+
+function updateJobTimers() {
+  const timers = document.querySelectorAll(".job-timer[data-start]");
+  if (!timers.length) return;
+  const now = new Date();
+  const lang = timerStrings[htmlEl.lang] ? htmlEl.lang : "en";
+  const isRtl = lang === "ckb" || lang === "ar";
+  const t = timerStrings[lang];
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  timers.forEach((box) => {
+    const startRaw = box.getAttribute("data-start");
+    if (!startRaw) return;
+    const start = new Date(startRaw);
+    if (Number.isNaN(start.getTime())) return;
+
+    const diff = computeCalendarDiff(start, now);
+    const labelEl = box.querySelector("[data-timer-label]");
+    const valEl = box.querySelector("[data-timer-value]");
+    box.setAttribute("dir", isRtl ? "rtl" : "ltr");
+    if (labelEl) labelEl.textContent = t.label;
+    if (valEl) {
+      const parts = [];
+      if (diff.years > 0) parts.push(`${diff.years}${t.y}`);
+      parts.push(`${diff.months}${t.m}`, `${diff.days}${t.d}`);
+      const hms = `${pad2(diff.hours)}:${pad2(diff.minutes)}:${pad2(diff.seconds)}`;
+      valEl.textContent = `${parts.join(" ")} · ${hms}`;
+    }
+  });
+}
+updateJobTimers();
+setInterval(updateJobTimers, 1000);
+
 // Print / Save PDF buttons
 function triggerPrint() {
   window.print();
@@ -733,6 +807,7 @@ function applyLanguage(lang, animate = true) {
     renderSkillCards();
     startTypewriter(validLang);
     updateClock();
+    updateJobTimers();
     positionLangPill(shouldAnimate);
   };
 

@@ -712,6 +712,68 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 
 .tier-top h3 { font-size: 15px; font-weight: 700; }
 .tier-sub { font-size: 11.5px; color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+.job-timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  margin: 4px 0 10px;
+  border-radius: 8px;
+  background: rgba(63, 232, 214, 0.06);
+  border: 1px solid rgba(63, 232, 214, 0.2);
+}
+
+.featured-gold .job-timer {
+  background: rgba(217, 194, 126, 0.08);
+  border-color: rgba(217, 194, 126, 0.28);
+}
+
+.job-timer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan-soft);
+}
+
+.featured-gold .job-timer-label {
+  color: var(--gold-bright);
+}
+
+.job-timer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: timerPulse 1.8s ease-in-out infinite;
+}
+
+.featured-gold .job-timer-dot {
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
+}
+
+.job-timer-value {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: 0.02em;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
 .tier-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.6; margin-bottom: 8px; }
 
 .tier-bullets {
@@ -1228,6 +1290,24 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
 
   .tier-sub {
     font-size: 9px;
+  }
+
+  .job-timer {
+    padding: 3px 6px;
+    margin: 2px 0 4px;
+    border-radius: 5px;
+    background: var(--print-pill) !important;
+    border: 1px solid var(--print-pill-border) !important;
+  }
+
+  .job-timer-dot {
+    display: none !important;
+  }
+
+  .job-timer-label,
+  .job-timer-value {
+    font-size: 8.5px;
+    color: var(--print-text) !important;
   }
 
   .tier-desc {

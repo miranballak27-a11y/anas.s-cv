@@ -83,9 +83,9 @@ setInterval(updateClock, 30000);
 
 // Live job tenure timers (years, months, days, HH:MM:SS)
 const timerStrings = {
-  en: { label: "Live in field", y: "y", m: "m", d: "d" },
-  ckb: { label: "ماوەی کارکردن", y: "س", m: "م", d: "ڕ" },
-  ar: { label: "مدة العمل", y: "س", m: "ش", d: "ي" }
+  en: { label: "Live in field", done: "Duration", y: "y", m: "m", d: "d" },
+  ckb: { label: "ماوەی کارکردن", done: "ماوە", y: "س", m: "م", d: "ڕ" },
+  ar: { label: "مدة العمل", done: "المدة", y: "س", m: "ش", d: "ي" }
 };
 
 function computeCalendarDiff(startDate, nowDate) {
@@ -138,20 +138,26 @@ function updateJobTimers() {
     const start = new Date(startRaw);
     if (Number.isNaN(start.getTime())) return;
 
-    const diff = computeCalendarDiff(start, now);
+    const endRaw = box.getAttribute("data-end");
+    const end = endRaw ? new Date(endRaw) : now;
+    const isCompleted = Boolean(endRaw && !Number.isNaN(end.getTime()));
+
+    const diff = computeCalendarDiff(start, isCompleted ? end : now);
     const labelEl = box.querySelector("[data-timer-label]");
     const valEl = box.querySelector("[data-timer-value]");
     box.setAttribute("dir", isRtl ? "rtl" : "ltr");
-    if (labelEl) labelEl.textContent = t.label;
+    if (labelEl) labelEl.textContent = isCompleted ? t.done : t.label;
     if (valEl) {
       const chips = [];
       if (diff.years > 0) chips.push(`<span class="jt-chip"><strong>${diff.years}</strong>${t.y}</span>`);
-      chips.push(
-        `<span class="jt-chip"><strong>${diff.months}</strong>${t.m}</span>`,
-        `<span class="jt-chip"><strong>${diff.days}</strong>${t.d}</span>`
-      );
-      const hms = `<span class="jt-hms" dir="ltr">${pad2(diff.hours)}:${pad2(diff.minutes)}:<span class="jt-sec">${pad2(diff.seconds)}</span></span>`;
-      valEl.innerHTML = `${chips.join("")}${hms}`;
+      if (diff.months > 0 || !isCompleted) chips.push(`<span class="jt-chip"><strong>${diff.months}</strong>${t.m}</span>`);
+      if (!isCompleted || diff.days > 0) chips.push(`<span class="jt-chip"><strong>${diff.days}</strong>${t.d}</span>`);
+      if (isCompleted) {
+        valEl.innerHTML = chips.join("");
+      } else {
+        const hms = `<span class="jt-hms" dir="ltr">${pad2(diff.hours)}:${pad2(diff.minutes)}:<span class="jt-sec">${pad2(diff.seconds)}</span></span>`;
+        valEl.innerHTML = `${chips.join("")}${hms}`;
+      }
     }
   });
 }
@@ -475,6 +481,7 @@ const translations = {
     tabTourism: "Tourism",
     tabMarketing: "Marketing",
     tabLogistics: "Logistics",
+    tabMedia: "Media",
     galaDate: "2023 – Present",
     galaTitle: "Gala Tourism",
     galaRole: "Founder · Choman, Iraq",
@@ -489,8 +496,15 @@ const translations = {
     tourismDesc: "Over three years in tourism operations, social page growth, paid advertising, and direct customer support, turning social inquiries into confirmed bookings.",
     tourismB1: "Produced promotional video edits and motion graphics for active brand pages.",
     tourismB2: "Managed client communication and trip bookings across the Kurdistan Region.",
+    shkarTitle: "Shkar Real Estate",
+    shkarDate: "2025 – Feb 2026",
+    shkarDesc: "Cameraman and Video Editor: filmed property walkthroughs, architectural tours, and promotional real-estate reels, editing high-converting social campaigns in Premiere Pro and After Effects.",
+    shkarB1: "Shot on-site property footage, stabilized walkthroughs, and aerial/interior showcases.",
+    shkarB2: "Edited color-graded reels, motion graphics, and Arabic/Kurdish property promos.",
+    tagCam: "Cameraman",
+    tagVid: "Video Editor",
     logTitle: "Cross-Border Logistics",
-    logDate: "China → Kurdistan",
+    logDate: "2024 – 2025 · China → Kurdistan",
     logDesc: "Sourced commercial goods in China, coordinated factory and supplier orders with freight forwarders, and tracked cargo through customs to Kurdistan delivery.",
     logB1: "Tracked shipments, delivery schedules, and customs arrival from factory to Erbil.",
     foot2: "Gala Tourism · Tourism since 2023 · Logistics",
@@ -552,6 +566,7 @@ const translations = {
     tabTourism: "گەشتیاری",
     tabMarketing: "بازاڕکردن",
     tabLogistics: "لۆجستیک",
+    tabMedia: "میدیا",
     galaDate: "٢٠٢٣ – ئێستا",
     galaTitle: "گەلا تووریزم (Gala Tourism)",
     galaRole: "دامەزرێنەر · چۆمان، عێراق",
@@ -566,8 +581,15 @@ const translations = {
     tourismDesc: "زیاتر لە سێ ساڵ ئەزموون لە گەشتیاری، گەشەپێدانی پەیج، ڕیکلامی پارەدراو و پاڵپشتی کڕیاران بۆ گۆڕینی پەیوەندییەکان بۆ حجزی دڵنیا.",
     tourismB1: "ئامادەکردنی مۆنتاژی ڤیدیۆ و مۆشن گرافیک بۆ پەیجە چالاکەکان.",
     tourismB2: "بەڕێوەبردنی پەیوەندی کڕیاران و ڕێکخستنی گەشتەکان لە هەرێمی کوردستان.",
+    shkarTitle: "خانووبەرەی شکار (Shkar Real Estate)",
+    shkarDate: "٢٠٢٥ – شوباتی ٢٠٢٦",
+    shkarDesc: "وێنەگر و مۆنتێری ڤیدیۆ: وێنەگرتنی پڕۆژە و یەکەکانی نیشتەجێبوون، گەشتی ناوەوەی خانووبەرە و ئامادەکردنی ڕیڵزی ڕیکلامی بە پرێمیەر پرۆ و ئافتەر ئیفێکتس.",
+    shkarB1: "وێنەگرتنی مەیدانی بۆ خانووبەرە و دیمەنە ناوەکی و دەرەکییەکان.",
+    shkarB2: "مۆنتاژ، ڕەنگکردن (Color Grading)، مۆشن گرافیک و ڕیکلامی کوردی و عەرەبی.",
+    tagCam: "وێنەگر (Cameraman)",
+    tagVid: "مۆنتێری ڤیدیۆ",
     logTitle: "لۆجستیک و هاوردەکردن",
-    logDate: "چین ← کوردستان",
+    logDate: "٢٠٢٤ – ٢٠٢٥ · چین ← کوردستان",
     logDesc: "دۆزینەوەی کاڵای بازرگانی لە چین، هەماهەنگی لەگەڵ کارگە و کۆمپانیاکانی گواستنەوە، و بەدواداچوونی گەیشتنی بار لە گومرگەوە تا هەولێر.",
     logB1: "بەدواداچوونی بارەکان، خشتەی گەیشتن و ڕادەستکردن لە کارگەوە تا هەولێر.",
     foot2: "گەلا تووریزم · گەشتیاری لە ٢٠٢٣ەوە · لۆجستیک",
@@ -629,6 +651,7 @@ const translations = {
     tabTourism: "السياحة",
     tabMarketing: "التسويق",
     tabLogistics: "اللوجستيك",
+    tabMedia: "الإعلام",
     galaDate: "2023 – الحاضر",
     galaTitle: "غالا للسياحة (Gala Tourism)",
     galaRole: "المؤسس · جومان، العراق",
@@ -643,8 +666,15 @@ const translations = {
     tourismDesc: "أكثر من ثلاث سنوات في العمليات السياحية، تنمية صفحات التواصل الاجتماعي، الإعلانات الممولة، والدعم المباشر لتحويل الاستفسارات إلى حجوزات مؤكدة.",
     tourismB1: "إنتاج مونتاج الفيديو والموشن جرافيك الترويجي للصفحات التجارية النشطة.",
     tourismB2: "إدارة التواصل مع العملاء وتنسيق حجوزات الرحلات في إقليم كردستان.",
+    shkarTitle: "شکار العقارية (Shkar Real Estate)",
+    shkarDate: "2025 – فبراير 2026",
+    shkarDesc: "مصور ومونتير فيديو: تصوير الجولات العقارية والمشاريع السكنية وإنتاج ريلز إعلانية احترافية باستخدام بريمير برو وأفتر إفكتس.",
+    shkarB1: "تصوير ميداني للعقارات وجولات داخلية وخارجية بثبات عالٍ.",
+    shkarB2: "مونتاج وتصحيح ألوان وموشن جرافيك وإعلانات عقارية بالعربية والكردية.",
+    tagCam: "مصور فيديو",
+    tagVid: "مونتير فيديو",
     logTitle: "اللوجستيك والشحن الدولي",
-    logDate: "الصين ← كردستان",
+    logDate: "2024 – 2025 · الصين ← كردستان",
     logDesc: "تأمين البضائع التجارية في الصين، تنسيق طلبات المصانع والموردين مع شركات الشحن، ومتابعة الشحنات عبر الجمارك حتى التسليم في إقليم كردستان.",
     logB1: "متابعة الشحنات، مواعيد التسليم، والتخليص من المصنع حتى الوصول إلى أربيل.",
     foot2: "غالا للسياحة · السياحة منذ 2023 · اللوجستيك",

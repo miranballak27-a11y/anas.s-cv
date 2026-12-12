@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="scroll-progress no-print" id="scrollProgress" aria-hidden="true"></div>
@@ -123,6 +123,7 @@
           <button class="filter-tab" role="tab" aria-selected="false" data-filter="tourism" type="button" data-i18n="tabTourism">Tourism</button>
           <button class="filter-tab" role="tab" aria-selected="false" data-filter="marketing" type="button" data-i18n="tabMarketing">Marketing</button>
           <button class="filter-tab" role="tab" aria-selected="false" data-filter="logistics" type="button" data-i18n="tabLogistics">Logistics</button>
+          <button class="filter-tab" role="tab" aria-selected="false" data-filter="media" type="button" data-i18n="tabMedia">Media</button>
         </div>
 
         <div class="tier-stack">
@@ -174,10 +175,42 @@
             </ul>
           </article>
 
+          <article class="tier-box" data-tags="media marketing">
+            <div class="tier-top">
+              <h3 data-i18n="shkarTitle">Shkar Real Estate</h3>
+              <span class="tier-sub" data-i18n="shkarDate">2025 – Feb 2026</span>
+            </div>
+            <div class="job-timer is-completed" data-start="2025-01-01T00:00:00+03:00" data-end="2026-02-01T00:00:00+03:00">
+              <span class="job-timer-label">
+                <span class="job-timer-dot" aria-hidden="true"></span>
+                <span class="job-timer-text" data-timer-label>Duration</span>
+              </span>
+              <span class="job-timer-value" dir="ltr" data-timer-value>--</span>
+            </div>
+            <p class="tier-desc" data-i18n="shkarDesc">
+              Cameraman and Video Editor: filmed property walkthroughs, architectural tours, and promotional real-estate reels, editing high-converting social campaigns in Premiere Pro and After Effects.
+            </p>
+            <ul class="tier-bullets">
+              <li data-i18n="shkarB1">Shot on-site property footage, stabilized walkthroughs, and aerial/interior showcases.</li>
+              <li data-i18n="shkarB2">Edited color-graded reels, motion graphics, and Arabic/Kurdish property promos.</li>
+            </ul>
+            <div class="mini-tags">
+              <span data-i18n="tagCam">Cameraman</span>
+              <span data-i18n="tagVid">Video Editor</span>
+            </div>
+          </article>
+
           <article class="tier-box" data-tags="logistics">
             <div class="tier-top">
               <h3 data-i18n="logTitle">Cross-Border Logistics</h3>
-              <span class="tier-sub" data-i18n="logDate">China → Kurdistan</span>
+              <span class="tier-sub" data-i18n="logDate">2024 – 2025 · China → Kurdistan</span>
+            </div>
+            <div class="job-timer is-completed" data-start="2024-01-01T00:00:00+03:00" data-end="2025-01-01T00:00:00+03:00">
+              <span class="job-timer-label">
+                <span class="job-timer-dot" aria-hidden="true"></span>
+                <span class="job-timer-text" data-timer-label>Duration</span>
+              </span>
+              <span class="job-timer-value" dir="ltr" data-timer-value>--</span>
             </div>
             <p class="tier-desc" data-i18n="logDesc">
               Sourced commercial goods in China, coordinated factory and supplier orders with freight forwarders, and tracked cargo through customs to Kurdistan delivery.
@@ -472,6 +505,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

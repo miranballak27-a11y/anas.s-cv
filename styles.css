@@ -787,6 +787,12 @@ html[lang="ar"] :is(h1, h2, h3, .kicker-pill, .skill-badge, .cue-text) {
   box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.18), 0 0 10px rgba(50, 215, 75, 0.65);
 }
 
+.job-timer.is-completed .job-timer-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), 0.16);
+  animation: none;
+}
+
 .job-timer-value {
   display: inline-flex;
   align-items: center;
